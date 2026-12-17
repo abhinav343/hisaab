@@ -31,6 +31,8 @@ class Action:
     tax_saved_now: float = 0.0
     target: str | None = None
     when: str | None = None
+    monthly: float = 0.0             # redirect_sip: the SIP instalment
+    relocks: bool = False            # ELSS: switched units start a new 3-year lock-in
 
     @property
     def score(self) -> float:
@@ -45,7 +47,14 @@ class Action:
 def _switch_actions(p: Portfolio, leaks: list[Leak], view: TaxView, headroom: float) -> tuple[list[Action], float]:
     out = []
     holdings = {h.name: h for h in p.holdings}
-    for leak in leaks:
+
+    def saving_per_rupee_of_gain(leak: Leak) -> float:
+        # Spend the tax-free gain where each rupee of gain moves the most yearly cost out of regular plans.
+        ft = view.by_fund[leak.name]
+        lt_value = ft.lt_units * holdings[leak.name].nav
+        return leak.gap_pp * lt_value / max(ft.lt_gain, 1.0)
+
+    for leak in sorted(leaks, key=saving_per_rupee_of_gain, reverse=True):
         h = holdings[leak.name]
         ft = view.by_fund[h.name]
         target = leak.direct_name or "the direct plan of the same fund"
@@ -54,14 +63,15 @@ def _switch_actions(p: Portfolio, leaks: list[Leak], view: TaxView, headroom: fl
             out.append(Action("switch_debt", h.name, h.units, h.value, gain_used=gain,
                               saves_per_year=leak.annual, saves_10y=leak.ten_year, target=target))
             continue
-        if ft.lt_units > 1e-9:
+        if ft.lt_units > 1e-9 and (headroom > 1.0 or ft.lt_gain <= 0):
             units, gain = units_for_gain(ft, headroom) if ft.lt_gain > headroom else (ft.lt_units, ft.lt_gain)
             share = units / h.units if h.units else 0
             full_gain = max(0.0, ft.lt_gain)
             out.append(Action(
                 "switch", h.name, units, units * h.nav, gain_used=max(0.0, gain), tax_now=0.0,
                 tax_if_all_now=max(0.0, full_gain - headroom) * LTCG_RATE,
-                saves_per_year=leak.annual * share, saves_10y=leak.ten_year * share, target=target))
+                saves_per_year=leak.annual * share, saves_10y=leak.ten_year * share, target=target,
+                relocks=h.is_elss))
             headroom = max(0.0, headroom - max(0.0, gain))
         switched_now = out[-1].units if out and out[-1].fund == h.name and out[-1].kind == "switch" else 0.0
         rest = h.units - switched_now
@@ -75,8 +85,39 @@ def _switch_actions(p: Portfolio, leaks: list[Leak], view: TaxView, headroom: fl
             when = max(dates).isoformat() if dates else None
             out.append(Action("switch_later", h.name, rest, rest * h.nav,
                               saves_per_year=leak.annual * share, saves_10y=leak.ten_year * share,
-                              target=target, when=when))
+                              target=target, when=when, relocks=h.is_elss))
     return out, headroom
+
+
+def sip_future_value(monthly: float, annual_return: float, months: int = 120) -> float:
+    r = (1 + annual_return) ** (1 / 12) - 1
+    return monthly * (((1 + r) ** months - 1) / r) * (1 + r)
+
+
+def active_sip(h, as_of) -> float:
+    """Monthly SIP instalment if one ran in the last 45 days, else 0."""
+    recent = [abs(t.amount or 0) for t in h.txns if t.kind == "PURCHASE_SIP" and 0 <= (as_of - t.date).days <= 45]
+    stamp = [abs(t.amount or 0) for t in h.txns if t.kind == "STAMP_DUTY_TAX" and 0 <= (as_of - t.date).days <= 45]
+    if not recent:
+        return 0.0
+    return round(max(recent) + (max(stamp) if stamp else 0.0), -1) or max(recent)
+
+
+def _redirect_sip_actions(p: Portfolio, leaks: list[Leak]) -> list[Action]:
+    from .costs import ASSUMED_RETURN
+    holdings = {h.name: h for h in p.holdings}
+    out = []
+    for leak in leaks:
+        h = holdings[leak.name]
+        monthly = active_sip(h, p.as_of)
+        if monthly <= 0:
+            continue
+        g = leak.gap_pp / 100
+        ten = sip_future_value(monthly, ASSUMED_RETURN) - sip_future_value(monthly, ASSUMED_RETURN - g)
+        out.append(Action("redirect_sip", h.name, 0.0, monthly * 12, monthly=monthly,
+                          saves_per_year=monthly * 12 * g, saves_10y=ten,
+                          target=leak.direct_name or "the direct plan of the same fund", relocks=h.is_elss))
+    return out
 
 
 def _harvest_actions(p: Portfolio, view: TaxView, headroom: float, skip: set[str]) -> list[Action]:
@@ -124,8 +165,10 @@ def actions(p: Portfolio, pairs: dict, view: TaxView | None = None) -> list[Acti
     switches, headroom = _switch_actions(p, leaks, view, view.headroom)
     switched = {a.fund for a in switches}
     out = switches + _harvest_actions(p, view, headroom, switched) + _loss_actions(p, view)
+    sips = _redirect_sip_actions(p, leaks)
     now = [a for a in out if a.kind != "switch_later"]
     later = [a for a in out if a.kind == "switch_later"]
+    sips.sort(key=lambda a: -a.score)
     now.sort(key=lambda a: -a.score)
     later.sort(key=lambda a: -a.score)
-    return now + later
+    return sips + now + later

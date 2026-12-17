@@ -1,0 +1,258 @@
+{
+ "statement_period": {
+  "from": "01-Jan-2010",
+  "to": "16-Dec-2026"
+ },
+ "file_type": "CAMS",
+ "cas_type": "DETAILED",
+ "investor_info": {
+  "name": "Sample investor",
+  "email": "",
+  "address": "",
+  "mobile": ""
+ },
+ "folios": [
+  {
+   "folio": "SAMPLE/1",
+   "amc": "ICICI Prudential Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Regular Plan - Growth",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X108466",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "108466",
+     "nominees": [],
+     "open": "0.000",
+     "close": "13978.014",
+     "close_calculated": "13978.014",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "114.0800",
+      "value": "1594611.84"
+     },
+     "transactions": [
+      {
+       "date": "2015-06-15",
+       "description": "Purchase",
+       "amount": "199990.00",
+       "units": "7117.082",
+       "nav": "28.1000",
+       "balance": "7117.082",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2015-06-15",
+       "description": "*** Stamp Duty ***",
+       "amount": "10.00",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2017-03-20",
+       "description": "Purchase",
+       "amount": "149992.50",
+       "units": "4398.607",
+       "nav": "34.1000",
+       "balance": "11515.689",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2017-03-20",
+       "description": "*** Stamp Duty ***",
+       "amount": "7.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2019-09-11",
+       "description": "Purchase",
+       "amount": "99995.00",
+       "units": "2462.325",
+       "nav": "40.6100",
+       "balance": "13978.014",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2019-09-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "5.00",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/2",
+   "amc": "HDFC Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "HDFC Balanced Advantage Fund - Regular Plan - Growth Option",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X100119",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "100119",
+     "nominees": [],
+     "open": "0.000",
+     "close": "2188.106",
+     "close_calculated": "2188.106",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "540.9430",
+      "value": "1183640.62"
+     },
+     "transactions": [
+      {
+       "date": "2016-11-21",
+       "description": "Purchase",
+       "amount": "299985.00",
+       "units": "2188.106",
+       "nav": "137.0980",
+       "balance": "2188.106",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2016-11-21",
+       "description": "*** Stamp Duty ***",
+       "amount": "15.00",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    },
+    {
+     "scheme": "HDFC Short Term Fund - Regular Plan - Growth Option",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X113047",
+     "rta": "CAMS",
+     "type": "DEBT",
+     "isin": null,
+     "amfi": "113047",
+     "nominees": [],
+     "open": "0.000",
+     "close": "9764.259",
+     "close_calculated": "9764.259",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "34.3682",
+      "value": "335580.01"
+     },
+     "transactions": [
+      {
+       "date": "2022-04-18",
+       "description": "Purchase",
+       "amount": "249987.50",
+       "units": "9764.259",
+       "nav": "25.6023",
+       "balance": "9764.259",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2022-04-18",
+       "description": "*** Stamp Duty ***",
+       "amount": "12.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/3",
+   "amc": "Nippon India Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "Nippon India Small Cap Fund - Regular Plan - Growth Option",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X113177",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "113177",
+     "nominees": [],
+     "open": "0.000",
+     "close": "3114.736",
+     "close_calculated": "3114.736",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "181.1982",
+      "value": "564384.56"
+     },
+     "transactions": [
+      {
+       "date": "2021-02-08",
+       "description": "Purchase",
+       "amount": "199990.00",
+       "units": "3646.631",
+       "nav": "54.8424",
+       "balance": "3646.631",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2021-02-08",
+       "description": "*** Stamp Duty ***",
+       "amount": "10.00",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-10-16",
+       "description": "Purchase",
+       "amount": "99995.00",
+       "units": "802.992",
+       "nav": "124.5280",
+       "balance": "4449.623",
+       "type": "PURCHASE"
+      },
+      {
+       "date": "2023-10-16",
+       "description": "*** Stamp Duty ***",
+       "amount": "5.00",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-15",
+       "description": "Redemption",
+       "amount": "-234424.31",
+       "units": "-1334.887",
+       "nav": "175.6136",
+       "balance": "3114.736",
+       "type": "REDEMPTION"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

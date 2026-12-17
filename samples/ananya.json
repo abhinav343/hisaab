@@ -1,0 +1,697 @@
+{
+ "statement_period": {
+  "from": "01-Jan-2010",
+  "to": "16-Dec-2026"
+ },
+ "file_type": "CAMS",
+ "cas_type": "DETAILED",
+ "investor_info": {
+  "name": "Sample investor",
+  "email": "",
+  "address": "",
+  "mobile": ""
+ },
+ "folios": [
+  {
+   "folio": "SAMPLE/1",
+   "amc": "PPFAS Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "Parag Parikh Flexi Cap Fund - Direct Plan - Growth",
+     "advisor": "INA-DIRECT",
+     "rta_code": "X122639",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "122639",
+     "nominees": [],
+     "open": "0.000",
+     "close": "601.876",
+     "close_calculated": "601.876",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "95.8963",
+      "value": "57717.68"
+     },
+     "transactions": [
+      {
+       "date": "2026-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.437",
+       "nav": "93.5631",
+       "balance": "53.437",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "54.589",
+       "nav": "91.5897",
+       "balance": "108.026",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "57.146",
+       "nav": "87.4905",
+       "balance": "165.172",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "54.848",
+       "nav": "91.1570",
+       "balance": "220.020",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "56.083",
+       "nav": "89.1488",
+       "balance": "276.103",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "54.696",
+       "nav": "91.4093",
+       "balance": "330.799",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.858",
+       "nav": "92.8329",
+       "balance": "384.657",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "55.339",
+       "nav": "90.3473",
+       "balance": "439.996",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "56.328",
+       "nav": "88.7620",
+       "balance": "496.324",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.932",
+       "nav": "92.7055",
+       "balance": "550.256",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "51.620",
+       "nav": "96.8562",
+       "balance": "601.876",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/2",
+   "amc": "HDFC Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "HDFC Mid Cap Fund - Direct Plan - Growth Option",
+     "advisor": "INA-DIRECT",
+     "rta_code": "X118989",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "118989",
+     "nominees": [],
+     "open": "0.000",
+     "close": "147.478",
+     "close_calculated": "147.478",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "233.5570",
+      "value": "34444.52"
+     },
+     "transactions": [
+      {
+       "date": "2026-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.357",
+       "nav": "224.5980",
+       "balance": "13.357",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.821",
+       "nav": "217.0450",
+       "balance": "27.178",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "14.674",
+       "nav": "204.4380",
+       "balance": "41.852",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.714",
+       "nav": "218.7450",
+       "balance": "55.566",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.615",
+       "nav": "220.3270",
+       "balance": "69.181",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.020",
+       "nav": "230.3950",
+       "balance": "82.201",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "12.712",
+       "nav": "235.9790",
+       "balance": "94.913",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "12.849",
+       "nav": "233.4700",
+       "balance": "107.762",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.605",
+       "nav": "220.4930",
+       "balance": "121.367",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "13.265",
+       "nav": "226.1420",
+       "balance": "134.632",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "2999.85",
+       "units": "12.846",
+       "nav": "233.5310",
+       "balance": "147.478",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.15",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/3",
+   "amc": "UTI Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+     "advisor": "INA-DIRECT",
+     "rta_code": "X120716",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "120716",
+     "nominees": [],
+     "open": "0.000",
+     "close": "129.532",
+     "close_calculated": "129.532",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "180.8088",
+      "value": "23420.53"
+     },
+     "transactions": [
+      {
+       "date": "2026-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.158",
+       "nav": "179.2369",
+       "balance": "11.158",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.550",
+       "nav": "173.1538",
+       "balance": "22.708",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "12.456",
+       "nav": "160.5573",
+       "balance": "35.164",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.903",
+       "nav": "168.0127",
+       "balance": "47.067",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "12.219",
+       "nav": "163.6713",
+       "balance": "59.286",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.653",
+       "nav": "171.6185",
+       "balance": "70.939",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.536",
+       "nav": "173.3618",
+       "balance": "82.475",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.941",
+       "nav": "167.4764",
+       "balance": "94.416",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "12.592",
+       "nav": "158.8290",
+       "balance": "107.008",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "11.572",
+       "nav": "172.8217",
+       "balance": "118.580",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "1999.90",
+       "units": "10.952",
+       "nav": "182.6111",
+       "balance": "129.532",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.10",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

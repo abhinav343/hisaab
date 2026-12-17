@@ -107,6 +107,24 @@ def test_switch_larger_than_headroom_is_split():
     assert later.when == "2027-04-01"
 
 
+def test_running_sip_in_regular_plan_comes_first():
+    sips = [buy(date(2026, m, 5), 99.995, 100, kind="PURCHASE_SIP") for m in range(1, 13)]
+    sips += [Txn(date=date(2026, m, 5), kind="STAMP_DUTY_TAX", amount=0.5, units=None, nav=None) for m in range(1, 13)]
+    reg = holding("Reg", sips, 100, plan="regular", amfi="111")
+    pairs = {"111": {"direct_amfi": "222", "direct_name": "Reg - Direct", "gap_pp": 1.0}}
+    first = actions(pf(reg), pairs)[0]
+    assert first.kind == "redirect_sip"
+    assert first.monthly == pytest.approx(10_000)
+    assert first.saves_per_year == pytest.approx(1_200)
+
+
+def test_no_zero_unit_switches_once_headroom_is_spent():
+    a = holding("A", [buy(date(2021, 1, 1), 1000, 100)], 400, plan="regular", amfi="1")
+    b = holding("B", [buy(date(2021, 1, 1), 1000, 100)], 400, plan="regular", amfi="2")
+    acts = actions(pf(a, b), {})
+    assert all(x.units > 0 or x.kind == "redirect_sip" for x in acts)
+
+
 def test_harvest_action_uses_leftover_headroom_on_direct_fund():
     d = holding("Dir", [buy(date(2021, 1, 1), 1000, 100)], 160)
     acts = actions(pf(d), {})

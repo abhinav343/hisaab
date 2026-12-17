@@ -1,0 +1,4902 @@
+{
+ "statement_period": {
+  "from": "01-Jan-2010",
+  "to": "16-Dec-2026"
+ },
+ "file_type": "CAMS",
+ "cas_type": "DETAILED",
+ "investor_info": {
+  "name": "Sample investor",
+  "email": "",
+  "address": "",
+  "mobile": ""
+ },
+ "folios": [
+  {
+   "folio": "SAMPLE/1",
+   "amc": "PPFAS Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "Parag Parikh Flexi Cap Fund - Regular Plan - Growth",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X122640",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "122640",
+     "nominees": [],
+     "open": "0.000",
+     "close": "16373.847",
+     "close_calculated": "16373.847",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "87.2238",
+      "value": "1428189.16"
+     },
+     "transactions": [
+      {
+       "date": "2020-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "375.588",
+       "nav": "26.6236",
+       "balance": "375.588",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "359.591",
+       "nav": "27.8080",
+       "balance": "735.179",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "378.746",
+       "nav": "26.4016",
+       "balance": "1113.925",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "461.155",
+       "nav": "21.6836",
+       "balance": "1575.080",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "432.883",
+       "nav": "23.0998",
+       "balance": "2007.963",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "384.216",
+       "nav": "26.0257",
+       "balance": "2392.179",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "360.237",
+       "nav": "27.7581",
+       "balance": "2752.416",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "337.479",
+       "nav": "29.6300",
+       "balance": "3089.895",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "327.279",
+       "nav": "30.5534",
+       "balance": "3417.174",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "317.084",
+       "nav": "31.5358",
+       "balance": "3734.258",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "310.620",
+       "nav": "32.1921",
+       "balance": "4044.878",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "290.919",
+       "nav": "34.3721",
+       "balance": "4335.797",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "281.198",
+       "nav": "35.5604",
+       "balance": "4616.995",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "264.494",
+       "nav": "37.8061",
+       "balance": "4881.489",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "268.082",
+       "nav": "37.3001",
+       "balance": "5149.571",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "260.974",
+       "nav": "38.3161",
+       "balance": "5410.545",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "250.575",
+       "nav": "39.9062",
+       "balance": "5661.120",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "239.295",
+       "nav": "41.7873",
+       "balance": "5900.415",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "228.983",
+       "nav": "43.6691",
+       "balance": "6129.398",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "216.678",
+       "nav": "46.1492",
+       "balance": "6346.076",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "206.240",
+       "nav": "48.4847",
+       "balance": "6552.316",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "202.512",
+       "nav": "49.3772",
+       "balance": "6754.828",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "192.888",
+       "nav": "51.8410",
+       "balance": "6947.716",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "201.423",
+       "nav": "49.6442",
+       "balance": "7149.139",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "193.202",
+       "nav": "51.7568",
+       "balance": "7342.341",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "201.939",
+       "nav": "49.5174",
+       "balance": "7544.280",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "218.307",
+       "nav": "45.8047",
+       "balance": "7762.587",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "193.756",
+       "nav": "51.6087",
+       "balance": "7956.343",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "212.742",
+       "nav": "47.0029",
+       "balance": "8169.085",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "217.646",
+       "nav": "45.9438",
+       "balance": "8386.731",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "225.782",
+       "nav": "44.2883",
+       "balance": "8612.513",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "208.963",
+       "nav": "47.8529",
+       "balance": "8821.476",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "207.756",
+       "nav": "48.1309",
+       "balance": "9029.232",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "208.420",
+       "nav": "47.9776",
+       "balance": "9237.652",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "207.614",
+       "nav": "48.1640",
+       "balance": "9445.266",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "202.111",
+       "nav": "49.4753",
+       "balance": "9647.377",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "210.084",
+       "nav": "47.5977",
+       "balance": "9857.461",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "200.920",
+       "nav": "49.7686",
+       "balance": "10058.381",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "201.639",
+       "nav": "49.5911",
+       "balance": "10260.020",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "199.258",
+       "nav": "50.1837",
+       "balance": "10459.278",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "192.171",
+       "nav": "52.0345",
+       "balance": "10651.449",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "183.743",
+       "nav": "54.4210",
+       "balance": "10835.192",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "177.912",
+       "nav": "56.2048",
+       "balance": "11013.104",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "175.187",
+       "nav": "57.0789",
+       "balance": "11188.291",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "172.264",
+       "nav": "58.0475",
+       "balance": "11360.555",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "172.851",
+       "nav": "57.8505",
+       "balance": "11533.406",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "168.145",
+       "nav": "59.4696",
+       "balance": "11701.551",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "157.696",
+       "nav": "63.4100",
+       "balance": "11859.247",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "152.946",
+       "nav": "65.3794",
+       "balance": "12012.193",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "146.387",
+       "nav": "68.3088",
+       "balance": "12158.580",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "143.372",
+       "nav": "69.7450",
+       "balance": "12301.952",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "141.510",
+       "nav": "70.6630",
+       "balance": "12443.462",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "138.987",
+       "nav": "71.9455",
+       "balance": "12582.449",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "138.489",
+       "nav": "72.2043",
+       "balance": "12720.938",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "128.941",
+       "nav": "77.5509",
+       "balance": "12849.879",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "131.640",
+       "nav": "75.9607",
+       "balance": "12981.519",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "125.632",
+       "nav": "79.5937",
+       "balance": "13107.151",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "126.083",
+       "nav": "79.3090",
+       "balance": "13233.234",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "125.565",
+       "nav": "79.6359",
+       "balance": "13358.799",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "122.786",
+       "nav": "81.4387",
+       "balance": "13481.585",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "124.320",
+       "nav": "80.4337",
+       "balance": "13605.905",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "123.868",
+       "nav": "80.7273",
+       "balance": "13729.773",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "129.825",
+       "nav": "77.0232",
+       "balance": "13859.598",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-04-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "132.558",
+       "nav": "75.4349",
+       "balance": "13992.156",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-04-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "123.584",
+       "nav": "80.9125",
+       "balance": "14115.740",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "120.691",
+       "nav": "82.8518",
+       "balance": "14236.431",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-07-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "117.590",
+       "nav": "85.0371",
+       "balance": "14354.021",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-07-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "119.117",
+       "nav": "83.9469",
+       "balance": "14473.138",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "117.893",
+       "nav": "84.8181",
+       "balance": "14591.031",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-10-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "117.331",
+       "nav": "85.2244",
+       "balance": "14708.362",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-10-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-11-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "116.429",
+       "nav": "85.8846",
+       "balance": "14824.791",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-11-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "114.544",
+       "nav": "87.2985",
+       "balance": "14939.335",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "114.665",
+       "nav": "87.2060",
+       "balance": "15054.000",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "116.887",
+       "nav": "85.5488",
+       "balance": "15170.887",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "119.464",
+       "nav": "83.7029",
+       "balance": "15290.351",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "125.131",
+       "nav": "79.9123",
+       "balance": "15415.482",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "120.154",
+       "nav": "83.2226",
+       "balance": "15535.636",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "122.921",
+       "nav": "81.3487",
+       "balance": "15658.557",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "119.943",
+       "nav": "83.3689",
+       "balance": "15778.500",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "118.163",
+       "nav": "84.6249",
+       "balance": "15896.663",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "121.480",
+       "nav": "82.3137",
+       "balance": "16018.143",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "123.708",
+       "nav": "80.8318",
+       "balance": "16141.851",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "118.507",
+       "nav": "84.3793",
+       "balance": "16260.358",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "9999.50",
+       "units": "113.489",
+       "nav": "88.1102",
+       "balance": "16373.847",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.50",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/2",
+   "amc": "HDFC Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "HDFC Mid Cap Fund - Regular Plan - Growth Option",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X105758",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "105758",
+     "nominees": [],
+     "open": "0.000",
+     "close": "6091.666",
+     "close_calculated": "6091.666",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "210.2970",
+      "value": "1281059.08"
+     },
+     "transactions": [
+      {
+       "date": "2020-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "141.199",
+       "nav": "53.1140",
+       "balance": "141.199",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "133.819",
+       "nav": "56.0430",
+       "balance": "275.018",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "139.811",
+       "nav": "53.6410",
+       "balance": "414.829",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "192.872",
+       "nav": "38.8840",
+       "balance": "607.701",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "178.673",
+       "nav": "41.9740",
+       "balance": "786.374",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "164.285",
+       "nav": "45.6500",
+       "balance": "950.659",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "153.398",
+       "nav": "48.8900",
+       "balance": "1104.057",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "149.068",
+       "nav": "50.3100",
+       "balance": "1253.125",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "139.176",
+       "nav": "53.8860",
+       "balance": "1392.301",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "136.712",
+       "nav": "54.8570",
+       "balance": "1529.013",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "132.781",
+       "nav": "56.4810",
+       "balance": "1661.794",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "116.646",
+       "nav": "64.2940",
+       "balance": "1778.440",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "110.792",
+       "nav": "67.6910",
+       "balance": "1889.232",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "107.387",
+       "nav": "69.8370",
+       "balance": "1996.619",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "100.711",
+       "nav": "74.4670",
+       "balance": "2097.330",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "102.743",
+       "nav": "72.9940",
+       "balance": "2200.073",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "99.345",
+       "nav": "75.4910",
+       "balance": "2299.418",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "91.680",
+       "nav": "81.8020",
+       "balance": "2391.098",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "89.295",
+       "nav": "83.9870",
+       "balance": "2480.393",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "87.114",
+       "nav": "86.0900",
+       "balance": "2567.507",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "84.134",
+       "nav": "89.1390",
+       "balance": "2651.641",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "80.890",
+       "nav": "92.7140",
+       "balance": "2732.531",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "79.154",
+       "nav": "94.7470",
+       "balance": "2811.685",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "83.779",
+       "nav": "89.5170",
+       "balance": "2895.464",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "80.967",
+       "nav": "92.6260",
+       "balance": "2976.431",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "81.824",
+       "nav": "91.6550",
+       "balance": "3058.255",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "90.034",
+       "nav": "83.2980",
+       "balance": "3148.289",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "80.495",
+       "nav": "93.1690",
+       "balance": "3228.784",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "83.885",
+       "nav": "89.4040",
+       "balance": "3312.669",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "86.447",
+       "nav": "86.7540",
+       "balance": "3399.116",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "88.352",
+       "nav": "84.8830",
+       "balance": "3487.468",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "79.260",
+       "nav": "94.6210",
+       "balance": "3566.728",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "75.612",
+       "nav": "99.1860",
+       "balance": "3642.340",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "74.958",
+       "nav": "100.0510",
+       "balance": "3717.298",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "72.566",
+       "nav": "103.3490",
+       "balance": "3789.864",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "71.288",
+       "nav": "105.2020",
+       "balance": "3861.152",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "72.630",
+       "nav": "103.2580",
+       "balance": "3933.782",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "73.508",
+       "nav": "102.0250",
+       "balance": "4007.290",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "73.452",
+       "nav": "102.1030",
+       "balance": "4080.742",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "74.730",
+       "nav": "100.3560",
+       "balance": "4155.472",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "70.957",
+       "nav": "105.6930",
+       "balance": "4226.429",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "67.194",
+       "nav": "111.6110",
+       "balance": "4293.623",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "62.549",
+       "nav": "119.8990",
+       "balance": "4356.172",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "60.284",
+       "nav": "124.4050",
+       "balance": "4416.456",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "57.287",
+       "nav": "130.9140",
+       "balance": "4473.743",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "57.353",
+       "nav": "130.7630",
+       "balance": "4531.096",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "56.996",
+       "nav": "131.5810",
+       "balance": "4588.092",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "52.558",
+       "nav": "142.6930",
+       "balance": "4640.650",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "50.017",
+       "nav": "149.9400",
+       "balance": "4690.667",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "48.199",
+       "nav": "155.5960",
+       "balance": "4738.866",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "47.320",
+       "nav": "158.4870",
+       "balance": "4786.186",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "46.135",
+       "nav": "162.5580",
+       "balance": "4832.321",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "46.047",
+       "nav": "162.8700",
+       "balance": "4878.368",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "44.921",
+       "nav": "166.9500",
+       "balance": "4923.289",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "40.746",
+       "nav": "184.0560",
+       "balance": "4964.035",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "41.242",
+       "nav": "181.8440",
+       "balance": "5005.277",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.069",
+       "nav": "191.9560",
+       "balance": "5044.346",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "40.230",
+       "nav": "186.4200",
+       "balance": "5084.576",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "40.348",
+       "nav": "185.8750",
+       "balance": "5124.924",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.037",
+       "nav": "192.1170",
+       "balance": "5163.961",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.921",
+       "nav": "187.8620",
+       "balance": "5203.882",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "41.686",
+       "nav": "179.9090",
+       "balance": "5245.568",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "45.086",
+       "nav": "166.3410",
+       "balance": "5290.654",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-04-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "46.043",
+       "nav": "162.8820",
+       "balance": "5336.697",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-04-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "41.758",
+       "nav": "179.5970",
+       "balance": "5378.455",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.440",
+       "nav": "190.1510",
+       "balance": "5417.895",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-07-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "37.978",
+       "nav": "197.4730",
+       "balance": "5455.873",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-07-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.097",
+       "nav": "191.8210",
+       "balance": "5494.970",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "39.057",
+       "nav": "192.0180",
+       "balance": "5534.027",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-10-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "38.397",
+       "nav": "195.3180",
+       "balance": "5572.424",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-10-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-11-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "37.415",
+       "nav": "200.4420",
+       "balance": "5609.839",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-11-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "36.849",
+       "nav": "203.5250",
+       "balance": "5646.688",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "36.547",
+       "nav": "205.2050",
+       "balance": "5683.235",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "36.902",
+       "nav": "203.2310",
+       "balance": "5720.137",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "38.204",
+       "nav": "196.3050",
+       "balance": "5758.341",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "40.582",
+       "nav": "184.8000",
+       "balance": "5798.923",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "37.945",
+       "nav": "197.6430",
+       "balance": "5836.868",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "37.691",
+       "nav": "198.9770",
+       "balance": "5874.559",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "36.061",
+       "nav": "207.9710",
+       "balance": "5910.620",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "35.224",
+       "nav": "212.9140",
+       "balance": "5945.844",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "35.620",
+       "nav": "210.5440",
+       "balance": "5981.464",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "37.733",
+       "nav": "198.7570",
+       "balance": "6019.197",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "36.808",
+       "nav": "203.7510",
+       "balance": "6056.005",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "7499.62",
+       "units": "35.661",
+       "nav": "210.3030",
+       "balance": "6091.666",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.38",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/3",
+   "amc": "Axis Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "Axis ELSS- Tax Saver Fund - Regular Plan - Growth Option",
+     "advisor": "ARN-SAMPLE",
+     "rta_code": "X112323",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "112323",
+     "nominees": [],
+     "open": "0.000",
+     "close": "4818.007",
+     "close_calculated": "4818.007",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "104.4048",
+      "value": "503023.06"
+     },
+     "transactions": [
+      {
+       "date": "2020-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "103.273",
+       "nav": "48.4129",
+       "balance": "103.273",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "97.533",
+       "nav": "51.2620",
+       "balance": "200.806",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "100.857",
+       "nav": "49.5726",
+       "balance": "301.663",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "129.423",
+       "nav": "38.6312",
+       "balance": "431.086",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-04-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "124.703",
+       "nav": "40.0933",
+       "balance": "555.789",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "115.897",
+       "nav": "43.1395",
+       "balance": "671.686",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "112.468",
+       "nav": "44.4547",
+       "balance": "784.154",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-07-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "110.890",
+       "nav": "45.0873",
+       "balance": "895.044",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "106.529",
+       "nav": "46.9333",
+       "balance": "1001.573",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-09-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "105.881",
+       "nav": "47.2203",
+       "balance": "1107.454",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "99.070",
+       "nav": "50.4666",
+       "balance": "1206.524",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "88.996",
+       "nav": "56.1793",
+       "balance": "1295.520",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2020-12-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "82.063",
+       "nav": "60.9259",
+       "balance": "1377.583",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "82.137",
+       "nav": "60.8708",
+       "balance": "1459.720",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "79.700",
+       "nav": "62.7325",
+       "balance": "1539.420",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "82.586",
+       "nav": "60.5397",
+       "balance": "1622.006",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "81.352",
+       "nav": "61.4585",
+       "balance": "1703.358",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "76.286",
+       "nav": "65.5394",
+       "balance": "1779.644",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-06-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "73.926",
+       "nav": "67.6319",
+       "balance": "1853.570",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "72.045",
+       "nav": "69.3979",
+       "balance": "1925.615",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "66.848",
+       "nav": "74.7926",
+       "balance": "1992.463",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-09-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "65.318",
+       "nav": "76.5443",
+       "balance": "2057.781",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "64.896",
+       "nav": "77.0430",
+       "balance": "2122.677",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-11-08",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "68.513",
+       "nav": "72.9757",
+       "balance": "2191.190",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2021-12-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "65.530",
+       "nav": "76.2972",
+       "balance": "2256.720",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "71.858",
+       "nav": "69.5785",
+       "balance": "2328.578",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-02-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "78.904",
+       "nav": "63.3648",
+       "balance": "2407.482",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-03-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "70.721",
+       "nav": "70.6965",
+       "balance": "2478.203",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "76.651",
+       "nav": "65.2276",
+       "balance": "2554.854",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "81.637",
+       "nav": "61.2438",
+       "balance": "2636.491",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-06-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "83.966",
+       "nav": "59.5448",
+       "balance": "2720.457",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "74.013",
+       "nav": "67.5525",
+       "balance": "2794.470",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "72.378",
+       "nav": "69.0780",
+       "balance": "2866.848",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "74.649",
+       "nav": "66.9768",
+       "balance": "2941.497",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-10-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "74.405",
+       "nav": "67.1962",
+       "balance": "3015.902",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-11-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "74.230",
+       "nav": "67.3548",
+       "balance": "3090.132",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2022-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "78.278",
+       "nav": "63.8715",
+       "balance": "3168.410",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "80.593",
+       "nav": "62.0370",
+       "balance": "3249.003",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-02-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "80.223",
+       "nav": "62.3228",
+       "balance": "3329.226",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-03-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "80.679",
+       "nav": "61.9706",
+       "balance": "3409.905",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "76.302",
+       "nav": "65.5258",
+       "balance": "3486.207",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-05-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "72.995",
+       "nav": "68.4944",
+       "balance": "3559.202",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "69.524",
+       "nav": "71.9142",
+       "balance": "3628.726",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "69.919",
+       "nav": "71.5082",
+       "balance": "3698.645",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-08-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "69.933",
+       "nav": "71.4934",
+       "balance": "3768.578",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "69.147",
+       "nav": "72.3061",
+       "balance": "3837.725",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-10-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "69.482",
+       "nav": "71.9576",
+       "balance": "3907.207",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-11-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "65.189",
+       "nav": "76.6968",
+       "balance": "3972.396",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2023-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "62.456",
+       "nav": "80.0527",
+       "balance": "4034.852",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-01-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "63.544",
+       "nav": "78.6817",
+       "balance": "4098.396",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "62.076",
+       "nav": "80.5424",
+       "balance": "4160.472",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "57.891",
+       "nav": "86.3645",
+       "balance": "4218.363",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-04-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "58.229",
+       "nav": "85.8636",
+       "balance": "4276.592",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-05-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "57.646",
+       "nav": "86.7324",
+       "balance": "4334.238",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-06-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.977",
+       "nav": "92.6268",
+       "balance": "4388.215",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-07-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "54.245",
+       "nav": "92.1690",
+       "balance": "4442.460",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-08-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "51.539",
+       "nav": "97.0090",
+       "balance": "4493.999",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-09-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "52.055",
+       "nav": "96.0471",
+       "balance": "4546.054",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-10-07",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.503",
+       "nav": "93.4481",
+       "balance": "4599.557",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-11-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "51.865",
+       "nav": "96.3998",
+       "balance": "4651.422",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-12-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "53.744",
+       "nav": "93.0288",
+       "balance": "4705.166",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-01-06",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "54.578",
+       "nav": "91.6077",
+       "balance": "4759.744",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-02-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "58.263",
+       "nav": "85.8138",
+       "balance": "4818.007",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-03-05",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "folio": "SAMPLE/4",
+   "amc": "UTI Mutual Fund",
+   "PAN": null,
+   "KYC": "OK",
+   "PANKYC": "OK",
+   "schemes": [
+    {
+     "scheme": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+     "advisor": "INA-DIRECT",
+     "rta_code": "X120716",
+     "rta": "CAMS",
+     "type": "EQUITY",
+     "isin": null,
+     "amfi": "120716",
+     "nominees": [],
+     "open": "0.000",
+     "close": "1010.382",
+     "close_calculated": "1010.382",
+     "valuation": {
+      "date": "2026-12-16",
+      "nav": "180.8088",
+      "value": "182685.96"
+     },
+     "transactions": [
+      {
+       "date": "2024-03-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "32.634",
+       "nav": "153.2051",
+       "balance": "32.634",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-03-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-04-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "32.040",
+       "nav": "156.0484",
+       "balance": "64.674",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-04-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-05-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "33.003",
+       "nav": "151.4936",
+       "balance": "97.677",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-05-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-06-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "31.226",
+       "nav": "160.1132",
+       "balance": "128.903",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-06-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-07-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.825",
+       "nav": "167.6343",
+       "balance": "158.728",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-07-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-08-12",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.744",
+       "nav": "168.0950",
+       "balance": "188.472",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-08-12",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-09-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.908",
+       "nav": "172.9562",
+       "balance": "217.380",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-09-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-10-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.963",
+       "nav": "172.6250",
+       "balance": "246.343",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-10-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-11-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.956",
+       "nav": "166.9052",
+       "balance": "276.299",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-11-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2024-12-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.383",
+       "nav": "170.1568",
+       "balance": "305.682",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2024-12-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-01-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "30.866",
+       "nav": "161.9819",
+       "balance": "336.548",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-01-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-02-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "30.882",
+       "nav": "161.8963",
+       "balance": "367.430",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-02-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-03-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "32.133",
+       "nav": "155.5936",
+       "balance": "399.563",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-03-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-04-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "31.621",
+       "nav": "158.1150",
+       "balance": "431.184",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-04-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-05-12",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.960",
+       "nav": "172.6440",
+       "balance": "460.144",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-05-12",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-06-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.676",
+       "nav": "174.3516",
+       "balance": "488.820",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-06-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-07-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.335",
+       "nav": "176.4507",
+       "balance": "517.155",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-07-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-08-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.175",
+       "nav": "171.3716",
+       "balance": "546.330",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-08-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-09-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.684",
+       "nav": "174.3023",
+       "balance": "575.014",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-09-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-10-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.337",
+       "nav": "176.4404",
+       "balance": "603.351",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-10-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-11-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "27.979",
+       "nav": "178.6952",
+       "balance": "631.330",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-11-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2025-12-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "27.780",
+       "nav": "179.9784",
+       "balance": "659.110",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2025-12-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-01-12",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "27.751",
+       "nav": "180.1659",
+       "balance": "686.861",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-01-12",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-02-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "27.574",
+       "nav": "181.3244",
+       "balance": "714.435",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-02-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-03-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.474",
+       "nav": "169.6352",
+       "balance": "743.909",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-03-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-04-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.739",
+       "nav": "168.1213",
+       "balance": "773.648",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-04-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-05-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "30.030",
+       "nav": "166.4894",
+       "balance": "803.678",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-05-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-06-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "30.747",
+       "nav": "162.6069",
+       "balance": "834.425",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-06-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-07-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "29.391",
+       "nav": "170.1134",
+       "balance": "863.816",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-07-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-08-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.882",
+       "nav": "173.1070",
+       "balance": "892.698",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-08-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-09-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "30.237",
+       "nav": "165.3512",
+       "balance": "922.935",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-09-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-10-12",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "31.751",
+       "nav": "157.4672",
+       "balance": "954.686",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-10-12",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-11-11",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "28.101",
+       "nav": "177.9191",
+       "balance": "982.787",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-11-11",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      },
+      {
+       "date": "2026-12-10",
+       "description": "SIP Purchase - Instalment",
+       "amount": "4999.75",
+       "units": "27.595",
+       "nav": "181.1857",
+       "balance": "1010.382",
+       "type": "PURCHASE_SIP"
+      },
+      {
+       "date": "2026-12-10",
+       "description": "*** Stamp Duty ***",
+       "amount": "0.25",
+       "units": null,
+       "nav": null,
+       "balance": null,
+       "type": "STAMP_DUTY_TAX"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
