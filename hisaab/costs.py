@@ -40,7 +40,7 @@ def regular_leak(p: Portfolio, pairs: dict) -> list[Leak]:
     for h in p.holdings:
         if h.plan != "regular":
             continue
-        pair = pairs.get(str(h.amfi)) if h.amfi else None
+        pair = (pairs.get(str(h.amfi)) if h.amfi else None) or (pairs.get(str(h.isin)) if h.isin else None)
         if pair:
             out.append(Leak(h.name, h.value, float(pair["gap_pp"]), pair.get("direct_name"),
                             str(pair.get("direct_amfi")), False))

@@ -7,7 +7,7 @@ from .benchmark import cash_flow, nifty_counterfactual
 from .costs import ASSUMED_RETURN, MEDIAN_GAP_PP, regular_leak
 from .lots import fifo_lots
 from .model import Portfolio
-from .plan import actions
+from .plan import actions, active_sip
 from .tax import EXEMPTION, LTCG_RATE, STCG_RATE, harvest
 from .xirr import xirr
 
@@ -18,7 +18,12 @@ def _r(x, nd=2):
     return None if x is None else round(float(x), nd)
 
 
-def _holding_rows(p: Portfolio, view) -> list[dict]:
+def gap_for(h, pairs: dict) -> float:
+    pair = pairs.get(str(h.amfi)) or pairs.get(str(h.isin))
+    return float(pair["gap_pp"]) if pair else MEDIAN_GAP_PP
+
+
+def _holding_rows(p: Portfolio, view, pairs: dict) -> list[dict]:
     rows = []
     total = p.value or 1.0
     for h in p.holdings:
@@ -31,7 +36,9 @@ def _holding_rows(p: Portfolio, view) -> list[dict]:
             "units": _r(h.units, 3), "nav": _r(h.nav, 4), "value": _r(h.value), "share": _r(h.value / total, 4),
             "cost": _r(invested), "gain": _r(h.value - invested), "xirr": _r(xirr(flows), 4),
             "lt_units": _r(ft.lt_units, 3), "lt_gain": _r(ft.lt_gain), "st_units": _r(ft.st_units, 3),
-            "locked_units": _r(ft.locked_units, 3),
+            "st_gain": _r(ft.st_gain), "locked_units": _r(ft.locked_units, 3), "locked_gain": _r(ft.locked_gain),
+            "sip_monthly": _r(active_sip(h, p.as_of)),
+            "gap_pp": _r(gap_for(h, pairs), 3) if h.plan == "regular" else None,
             "st_turns_lt_on": ft.st_turns_lt_on.isoformat() if ft.st_turns_lt_on else None,
             "since": min(t.date for t in h.txns).isoformat() if h.txns else None,
         })
@@ -93,7 +100,7 @@ def build_report(p: Portfolio, pairs: dict, nifty_nav: dict[date, float] | None)
             "harvestable_gain": _r(sum(max(0.0, f.lt_gain) for f in view.by_fund.values())),
         },
         "actions": [{k: (_r(v) if isinstance(v, float) else v) for k, v in a.to_dict().items()} for a in acts],
-        "holdings": _holding_rows(p, view),
+        "holdings": _holding_rows(p, view, pairs),
         "warnings": p.warnings + (["Some equity units were bought before 1 Feb 2018. Their taxable gain may be "
                                    "lower than shown because of grandfathering."]
                                   if any(t.date < date(2018, 2, 1) for h in p.holdings if h.fund_type == "EQUITY"

@@ -36,6 +36,8 @@ class FundTax:
     st_units: float = 0.0
     st_turns_lt_on: date | None = None
     locked_units: float = 0.0      # ELSS units still in lock-in
+    st_gain: float = 0.0
+    locked_gain: float = 0.0
     unrealised_gain: float = 0.0
     nav: float = 0.0
 
@@ -81,10 +83,13 @@ def fund_tax(h, as_of: date) -> FundTax:
     for lot in lots:
         long_term = as_of >= long_term_from(lot.date)
         unlocked = (not h.is_elss) or as_of >= unlocked_from(lot.date)
+        lot_gain = lot.units * (h.nav - lot.cost_per_unit)
         if not unlocked:
             ft.locked_units += lot.units
+            ft.locked_gain += lot_gain
         elif not long_term:
             ft.st_units += lot.units
+            ft.st_gain += lot_gain
             if ft.st_turns_lt_on is None:
                 ft.st_turns_lt_on = long_term_from(lot.date)
         if prefix_open and long_term and unlocked:

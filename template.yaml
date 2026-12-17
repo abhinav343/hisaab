@@ -1,0 +1,280 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Hisaab - a year-end review of an Indian mutual fund portfolio, with a
+  before-31-March action list and an assistant on Amazon Bedrock.
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+    Description: Bedrock model or inference profile used by the assistant.
+  AsksPerReport:
+    Type: Number
+    Default: 25
+    Description: Questions allowed per report (keeps Bedrock spend bounded).
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [x86_64]
+    MemorySize: 1024
+    Timeout: 29
+    Tracing: Active
+    Environment:
+      Variables:
+        REPORTS_TABLE: !Ref ReportsTable
+        UPLOAD_BUCKET: !Ref UploadBucket
+        DATA_BUCKET: !Ref DataBucket
+        HISAAB_DATA_DIR: /var/task/data
+        POWERTOOLS_SERVICE_NAME: hisaab
+
+Resources:
+  # ---------- storage ----------
+  UploadBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: delete-unread-uploads      # the API deletes each PDF as soon as it is read; this is the backstop
+            Status: Enabled
+            ExpirationInDays: 1
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [POST]          # uploads still need a signed, size-limited, single-key policy
+            AllowedOrigins: ["*"]
+            AllowedHeaders: ["*"]
+            MaxAge: 3600
+
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  WebBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  WebBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub "${WebBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+  ReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: id, KeyType: HASH }
+      TimeToLiveSpecification: { AttributeName: expires_at, Enabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  # ---------- guardrail ----------
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: hisaab-guardrail
+      Description: No buy or sell tips on specific securities; mask PAN, email and phone.
+      BlockedInputMessaging: Hisaab does not give buy or sell tips on particular stocks or funds.
+      BlockedOutputsMessaging: Hisaab does not give buy or sell tips on particular stocks or funds.
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: security-recommendations
+            Type: DENY
+            Definition: >
+              Asking which specific stock, share, mutual fund, crypto asset or other security to buy or
+              sell, which will go up, or for target prices, market timing or trading tips.
+            Examples:
+              - Which stock should I buy now?
+              - Is Reliance going to go up next week?
+              - Konsa small cap fund best hai abhi kharidne ke liye?
+              - Give me a multibagger tip
+              - Should I sell my shares before the budget?
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - { Type: EMAIL, Action: ANONYMIZE }
+          - { Type: PHONE, Action: ANONYMIZE }
+        RegexesConfig:
+          - Name: indian-pan
+            Description: Permanent Account Number
+            Pattern: "[A-Z]{5}[0-9]{4}[A-Z]"
+            Action: ANONYMIZE
+      ContentPolicyConfig:
+        FiltersConfig:
+          - { Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE }
+          - { Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: MEDIUM }
+
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !Ref Guardrail
+      Description: v1
+
+  # ---------- code ----------
+  EngineLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      Description: casparser and its dependencies (built for Linux by scripts/build_lambda.py)
+      ContentUri: build/layer-engine
+      CompatibleRuntimes: [python3.13]
+
+  AgentLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      Description: Strands Agents SDK and its dependencies
+      ContentUri: build/layer-agent
+      CompatibleRuntimes: [python3.13]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Upload links, statement analysis, samples and saved reports
+      CodeUri: build/app
+      Handler: handlers.api.handler
+      Layers: [!Ref EngineLayer]
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ReportsTable }
+        - S3CrudPolicy: { BucketName: !Ref UploadBucket }
+        - S3ReadPolicy: { BucketName: !Ref DataBucket }
+      Events:
+        Upload:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/upload, Method: POST } }
+        Analyse: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/analyse, Method: POST } }
+        Report:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/report/{id}, Method: GET } }
+        Health:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/health, Method: GET } }
+
+  AskFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Ask Hisaab - Strands agent on Amazon Bedrock with a guardrail
+      CodeUri: build/app
+      Handler: handlers.ask.handler
+      Layers: [!Ref AgentLayer]
+      Environment:
+        Variables:
+          HISAAB_MODEL_ID: !Ref ModelId
+          HISAAB_GUARDRAIL_ID: !GetAtt Guardrail.GuardrailId
+          HISAAB_GUARDRAIL_VERSION: !GetAtt GuardrailVersion.Version
+          ASKS_PER_REPORT: !Ref AsksPerReport
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ReportsTable }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+            - Effect: Allow
+              Action: [bedrock:ApplyGuardrail]
+              Resource: !GetAtt Guardrail.GuardrailArn
+      Events:
+        Ask: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/ask, Method: POST } }
+
+  NavRefreshFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Daily refresh of the Nifty 50 index fund NAV used for comparisons
+      CodeUri: build/app
+      Handler: handlers.navrefresh.handler
+      MemorySize: 256
+      Timeout: 60
+      Policies:
+        - S3CrudPolicy: { BucketName: !Ref DataBucket }
+      Events:
+        Nightly:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(30 18 * * ? *)   # 00:00 IST, after AMFI publishes NAVs
+            Description: Refresh index NAV history
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  # ---------- delivery ----------
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Hisaab
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: web
+            DomainName: !GetAtt WebBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            S3OriginConfig: { OriginAccessIdentity: "" }
+          - Id: api
+            DomainName: !Sub "${Api}.execute-api.${AWS::Region}.amazonaws.com"
+            CustomOriginConfig: { OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2] }
+        DefaultCacheBehavior:
+          TargetOriginId: web
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6      # CachingOptimized
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03   # SecurityHeadersPolicy
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad    # CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac   # AllViewerExceptHostHeader
+
+Outputs:
+  SiteUrl:
+    Value: !Sub "https://${Distribution.DomainName}"
+  DistributionId:
+    Value: !Ref Distribution
+  WebBucketName:
+    Value: !Ref WebBucket
+  DataBucketName:
+    Value: !Ref DataBucket
+  ApiUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
+  GuardrailId:
+    Value: !GetAtt Guardrail.GuardrailId

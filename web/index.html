@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisaab 2026 · your money's year, and what to do before 31 March</title>
+<meta name="description" content="Upload your mutual fund statement (CAS). See your real return, what regular plans cost you, how much tax-free gain you have left, and a short list of things to do before 31 March.">
+<meta property="og:title" content="Hisaab 2026">
+<meta property="og:description" content="Your money's year, and what to do before 31 March.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C1121F'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23FFB703' font-family='serif'%3E%E0%A4%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="cover-inner">
+    <p class="kicker">Year-end review · tax year ends 31 March 2027</p>
+    <h1><span class="deva" lang="hi">हिसाब</span> <span class="year">2026</span></h1>
+    <p class="lede">Your mutual funds' year in one page. Your real return, what regular plans quietly cost you,
+      the tax-free gain you haven't used, and <strong>a short list of things to do before 31 March</strong>.</p>
+
+    <form id="upload" class="upload" autocomplete="off">
+      <label class="file">
+        <input type="file" id="pdf" accept="application/pdf" required>
+        <span class="file-btn">Choose your CAS PDF</span>
+        <span class="file-name" id="pdf-name">No file chosen</span>
+      </label>
+      <label class="pw">
+        <span>PDF password</span>
+        <input type="password" id="password" required placeholder="the one you set when requesting it">
+      </label>
+      <button type="submit" class="go">Do my hisaab</button>
+      <p class="fine"><a href="#how-cas">How do I get my CAS?</a> It's free and takes two minutes.</p>
+    </form>
+
+    <div class="samples">
+      <p>Or try it with a sample investor:</p>
+      <button data-sample="priya"><b>Priya, 29</b><span>3 SIPs her bank set up in regular plans</span></button>
+      <button data-sample="rakesh"><b>Rakesh, 52</b><span>lump sums through an agent since 2015</span></button>
+      <button data-sample="ananya"><b>Ananya, 24</b><span>first year of SIPs, all direct</span></button>
+    </div>
+  </div>
+  <ul class="promises">
+    <li>No login, no bank linking</li>
+    <li>Your PDF is deleted the moment it's read</li>
+    <li>No name, PAN, phone or folio numbers are kept</li>
+    <li>Not a tip service: it never tells you what to buy</li>
+  </ul>
+</header>
+
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+<main id="report" hidden>
+  <section class="page" id="s-year">
+    <p class="section-no">01 · Your year</p>
+    <h2 id="year-head"></h2>
+    <div class="ledger-strip" id="year-strip"></div>
+    <p class="note" id="year-note"></p>
+  </section>
+
+  <section class="page" id="s-bench">
+    <p class="section-no">02 · You vs. doing nothing clever</p>
+    <h2 id="bench-head"></h2>
+    <div id="bench-chart" class="chart"></div>
+    <p class="note" id="bench-note"></p>
+  </section>
+
+  <section class="page" id="s-leak">
+    <p class="section-no">03 · The quiet fee</p>
+    <h2 id="leak-head"></h2>
+    <div id="leak-chart" class="chart"></div>
+    <p class="note" id="leak-note"></p>
+  </section>
+
+  <section class="page" id="s-tax">
+    <p class="section-no">04 · Tax-free gain left this year</p>
+    <h2 id="tax-head"></h2>
+    <div id="tax-meter" class="meter"></div>
+    <p class="note" id="tax-note"></p>
+  </section>
+
+  <section class="actions-sec" id="s-actions">
+    <div class="actions-inner">
+      <p class="section-no">05 · Before 31 March</p>
+      <h2 id="act-head"></h2>
+      <ol id="act-list" class="act-list"></ol>
+      <div class="act-tools">
+        <button id="ics" class="ghost">Add a 15 March reminder to my calendar</button>
+        <button id="share" class="ghost">Copy a private link to this report</button>
+      </div>
+      <p class="fine dark">Hisaab explains costs and tax rules for funds you already hold. It is not investment advice.
+        Check exit loads and your own tax position before you sell anything.</p>
+    </div>
+  </section>
+
+  <section class="ask-sec" id="s-ask">
+    <div class="ask-inner">
+      <p class="section-no">06 · Ask Hisaab</p>
+      <h2>Ask about your own funds. In English or Hindi.</h2>
+      <p class="sub">Every number in an answer comes from the same calculations as this page. You can see which ones it used.</p>
+      <div class="chips" id="chips"></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="ask" class="ask-form">
+        <input id="q" maxlength="500" placeholder="e.g. What happens if I switch my HDFC fund today?" autocomplete="off">
+        <button type="submit">Ask</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="s-holdings">
+    <p class="section-no">07 · The ledger</p>
+    <h2>Every fund you hold</h2>
+    <div class="table-wrap"><table id="holdings"></table></div>
+    <ul class="warnings" id="warnings"></ul>
+  </section>
+</main>
+
+<section class="page how" id="how-cas">
+  <p class="section-no">How to get your CAS</p>
+  <h2>One free PDF lists every mutual fund you own</h2>
+  <ol class="steps">
+    <li>Open <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" rel="noopener" target="_blank">CAMS → Consolidated Account Statement</a> (it covers KFintech funds too).</li>
+    <li>Choose <b>Detailed</b> (with transactions) and a period from your first investment to today.</li>
+    <li>Enter your email and set a password. The PDF reaches your inbox in a few minutes.</li>
+    <li>Upload it here with that password.</li>
+  </ol>
+  <p class="note">Demat holdings statements from NSDL or CDSL list holdings without the purchase history, so Hisaab needs the CAMS/KFintech one.</p>
+</section>
+
+<footer class="foot">
+  <div>
+    <p><b>How the numbers are made.</b> Returns are XIRR on your actual cash flows. "Doing nothing clever" puts the same rupees, on the same dates,
+      into UTI Nifty 50 Index Fund (Direct). Regular-plan cost uses the measured yearly gap between each fund's regular and direct plans
+      (AMFI NAV data, 1,129 funds), and assumes 12% a year before costs for the 10-year figure. Tax rules: equity gains on units held more than
+      12 months are tax-free up to Rs 1,25,000 a tax year, then 12.5%; shorter holdings 20%; units are matched first in, first out.</p>
+    <p>Data: AMFI via mfapi.in. Statement reading: casparser (MIT). Runs on AWS in Mumbai.</p>
+  </div>
+</footer>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
