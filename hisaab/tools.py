@@ -62,6 +62,10 @@ def overview(report: dict) -> dict:
         "regular_plan_cost_over_10_years": _r(report["leak"]["ten_year"]),
         "tax_free_long_term_gain_left_this_year": _r(t["headroom"]),
         "long_term_gain_already_booked_this_year": _r(t["realised_ltcg"]),
+        "tax_on_gains_booked_so_far_this_year": _r(t["tax_due_so_far"]),
+        "long_term_gain_you_could_book_now": _r(t["harvestable_gain"]),
+        "first_units_turn_long_term_on": min((h["st_turns_lt_on"] for h in report["holdings"]
+                                              if h.get("st_turns_lt_on")), default=None),
         "days_left_in_tax_year": report["tax_year"]["days_left"],
     }
     if b:
@@ -73,10 +77,12 @@ def overview(report: dict) -> dict:
 
 
 def holdings(report: dict) -> list[dict]:
+    cost = {i["name"]: _r(i["annual"]) for i in report["leak"]["items"]}
     return [{"fund": h["name"], "plan": h["plan"], "type": h["type"], "value": _r(h["value"]),
              "gain": _r(h["gain"]),
              "yearly_return_xirr_pct": None if h["xirr"] is None else _r(h["xirr"] * 100, 1),
-             "monthly_sip": _r(h.get("sip_monthly")) or None}
+             "monthly_sip": _r(h.get("sip_monthly")) or None,
+             "regular_plan_cost_per_year": cost.get(h["name"])}
             for h in report["holdings"]]
 
 

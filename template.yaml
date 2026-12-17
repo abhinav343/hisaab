@@ -2,17 +2,29 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
   Hisaab - a year-end review of an Indian mutual fund portfolio, with a
-  before-31-March action list and an assistant on Amazon Bedrock.
+  before-31-March action list and a Strands Agents assistant (Gemini or Amazon Bedrock).
 
 Parameters:
+  Provider:
+    Type: String
+    Default: gemini
+    AllowedValues: [gemini, bedrock]
+    Description: Model provider for the assistant.
   ModelId:
     Type: String
-    Default: global.amazon.nova-2-lite-v1:0
-    Description: Bedrock model or inference profile used by the assistant.
+    Default: ""
+    Description: Model id; empty uses the provider's default (gemini-flash-lite-latest or Nova 2 Lite).
+  GeminiKeyParam:
+    Type: String
+    Default: /hisaab/gemini-api-key
+    Description: SSM SecureString parameter holding the Gemini API key (created outside the stack).
   AsksPerReport:
     Type: Number
     Default: 25
-    Description: Questions allowed per report (keeps Bedrock spend bounded).
+    Description: Questions allowed per report (keeps model spend bounded).
+
+Conditions:
+  UseBedrock: !Equals [!Ref Provider, bedrock]
 
 Globals:
   Function:
@@ -103,6 +115,7 @@ Resources:
   # ---------- guardrail ----------
   Guardrail:
     Type: AWS::Bedrock::Guardrail
+    Condition: UseBedrock
     Properties:
       Name: hisaab-guardrail
       Description: No buy or sell tips on specific securities; mask PAN, email and phone.
@@ -137,6 +150,7 @@ Resources:
 
   GuardrailVersion:
     Type: AWS::Bedrock::GuardrailVersion
+    Condition: UseBedrock
     Properties:
       GuardrailIdentifier: !Ref Guardrail
       Description: v1
@@ -176,27 +190,41 @@ Resources:
   AskFunction:
     Type: AWS::Serverless::Function
     Properties:
-      Description: Ask Hisaab - Strands agent on Amazon Bedrock with a guardrail
+      Description: Ask Hisaab - Strands agent with code-level safety rules
       CodeUri: build/app
       Handler: handlers.ask.handler
       Layers: [!Ref AgentLayer]
       Environment:
         Variables:
+          HISAAB_PROVIDER: !Ref Provider
           HISAAB_MODEL_ID: !Ref ModelId
-          HISAAB_GUARDRAIL_ID: !GetAtt Guardrail.GuardrailId
-          HISAAB_GUARDRAIL_VERSION: !GetAtt GuardrailVersion.Version
+          HISAAB_GEMINI_KEY_PARAM: !Ref GeminiKeyParam
+          HISAAB_GUARDRAIL_ID: !If [UseBedrock, !GetAtt Guardrail.GuardrailId, ""]
+          HISAAB_GUARDRAIL_VERSION: !If [UseBedrock, !GetAtt GuardrailVersion.Version, "DRAFT"]
           ASKS_PER_REPORT: !Ref AsksPerReport
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref ReportsTable }
         - Statement:
             - Effect: Allow
-              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
-              Resource:
-                - arn:aws:bedrock:*::foundation-model/amazon.nova-*
-                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+              Action: [ssm:GetParameter]
+              Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiKeyParam}"
             - Effect: Allow
-              Action: [bedrock:ApplyGuardrail]
-              Resource: !GetAtt Guardrail.GuardrailArn
+              Action: [kms:Decrypt]
+              Resource: "*"
+              Condition:
+                StringEquals: { "kms:ViaService": !Sub "ssm.${AWS::Region}.amazonaws.com" }
+        - !If
+          - UseBedrock
+          - Statement:
+              - Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - arn:aws:bedrock:*::foundation-model/amazon.nova-*
+                  - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+              - Effect: Allow
+                Action: [bedrock:ApplyGuardrail]
+                Resource: !GetAtt Guardrail.GuardrailArn
+          - !Ref AWS::NoValue
       Events:
         Ask: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/ask, Method: POST } }
 
@@ -277,4 +305,5 @@ Outputs:
   ApiUrl:
     Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
   GuardrailId:
+    Condition: UseBedrock
     Value: !GetAtt Guardrail.GuardrailId

@@ -3,7 +3,7 @@
     python scripts/dev_server.py            # http://127.0.0.1:5560
 
 Uploads go to a temp folder and are deleted after reading, like in AWS.
-/api/ask calls Amazon Bedrock with your local AWS credentials if you have them.
+/api/ask needs GEMINI_API_KEY (or HISAAB_PROVIDER=bedrock and AWS credentials).
 """
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ class Handler(SimpleHTTPRequestHandler):
             out = ask(report, str(body.get("question", "")), body.get("history") or [])
         except Exception as e:  # noqa: BLE001
             return self._json(502, {"error": f"Assistant unavailable locally: {type(e).__name__}. "
-                                             "Sign in to AWS (aws login) to use Bedrock."})
+                                             "Set GEMINI_API_KEY to use it locally."})
         out.pop("tool_results", None)
         return self._json(200, out)
 

@@ -15,11 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
-PLATFORM = ["--platform", "manylinux2014_x86_64", "--platform", "manylinux_2_28_x86_64",
-            "--implementation", "cp", "--python-version", "3.13", "--only-binary=:all:"]
 LAYERS = {
     "layer-engine": ["casparser==1.5.0"],
-    "layer-agent": ["strands-agents"],
+    "layer-agent": ["strands-agents[gemini]==1.70.0"],
 }
 # Already in the Lambda runtime, or never imported at run time.
 PRUNE = ("boto3", "botocore", "s3transfer", "pip", "setuptools", "wheel")
@@ -44,8 +42,11 @@ def build_layer(name: str, reqs: list[str]) -> None:
     target = BUILD / name / "python"
     shutil.rmtree(target.parent, ignore_errors=True)
     target.mkdir(parents=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--no-compile", "--target", str(target),
-                    *PLATFORM, *reqs], check=True)
+    # uv resolves dependency markers for the target platform (pip applies the host's, e.g. Windows-only deps).
+    # Lambda python3.13 runs on Amazon Linux 2023 (glibc 2.34), so manylinux_2_28 wheels work.
+    subprocess.run([shutil.which("uv") or "uv", "pip", "install", "--quiet", "--target", str(target),
+                    "--python-platform", "x86_64-manylinux_2_28", "--python-version", "3.13",
+                    "--only-binary", ":all:", *reqs], check=True)
     for p in target.iterdir():
         if p.name.split("-")[0].lower() in PRUNE or p.name.endswith(".dist-info") and p.name.split("-")[0].lower() in PRUNE:
             shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink()

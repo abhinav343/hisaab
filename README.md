@@ -40,7 +40,7 @@ flowchart LR
   L1 --> UP
   L1 --> DB[(DynamoDB<br/>reports, 30-day TTL)]
   L2 --> DB
-  L2 --> BR[Amazon Bedrock<br/>Nova 2 Lite + Guardrail]
+  L2 -->|key from SSM<br/>Parameter Store| GM[Gemini Flash-Lite<br/>or Amazon Nova on Bedrock]
   EB[EventBridge Scheduler<br/>nightly] --> L3[Lambda: navrefresh]
   L3 -->|Nifty 50 NAVs| DA[(S3: data)]
   L1 --> DA
@@ -48,12 +48,17 @@ flowchart LR
 
 - **Engine** (`hisaab/`, pure Python, standard library only): CAS loader, XIRR, FIFO lots, tax
   view, regular-plan cost, index comparison and the action planner. It returns one JSON report.
-- **Assistant** (`hisaab/agent.py`): a Strands agent on Amazon Bedrock with six tools that read
-  the report (`portfolio_overview`, `list_holdings`, `recommended_actions`, `switch_fund_cost`,
-  `redirect_sip_saving`, `explain_term`). It does no arithmetic of its own. A Bedrock Guardrail blocks
-  buy/sell tips and prompt attacks and masks PAN, phone numbers and emails.
+- **Assistant** (`hisaab/agent.py`): an agent built with [Strands Agents](https://strandsagents.com),
+  AWS's open-source agent SDK, with six tools that read the report (`portfolio_overview`,
+  `list_holdings`, `recommended_actions`, `switch_fund_cost`, `redirect_sip_saving`, `explain_term`).
+  It does no arithmetic of its own. It runs on Google Gemini Flash-Lite, or on Amazon Nova through
+  Amazon Bedrock with a Bedrock Guardrail by setting the stack's `Provider` parameter to `bedrock`.
+- **Safety rules in code** (`hisaab/safety.py`): requests for buy/sell tips or market predictions
+  (English, Hindi, Hinglish) are refused before any model is called, and PAN, phone numbers and
+  emails are masked in questions and answers.
 - **Infrastructure** (`template.yaml`, AWS SAM): everything above in one stack in `ap-south-1`, with
-  X-Ray tracing, CloudWatch metrics (latency, tokens, guardrail blocks) and API throttling.
+  X-Ray tracing, CloudWatch metrics (latency, tokens, refused questions) and API throttling. The model
+  API key lives in SSM Parameter Store as a SecureString, never in code.
 
 ### Privacy
 
@@ -78,12 +83,14 @@ python -m hisaab my-cas.pdf PASSWORD # or print a report in the terminal
 pytest -q
 ```
 
-The assistant needs AWS credentials with Bedrock access (`aws login`).
+The assistant needs a Gemini API key in `GEMINI_API_KEY` (or `HISAAB_PROVIDER=bedrock` and AWS
+credentials with Bedrock access).
 
 ## Deploy
 
 ```bash
 python scripts/build_lambda.py       # app code + two Lambda layers, no Docker needed
+aws ssm put-parameter --name /hisaab/gemini-api-key --type SecureString --value "$GEMINI_API_KEY"
 sam deploy --guided                  # stack name: hisaab, region: ap-south-1
 pwsh scripts/deploy_web.ps1          # upload web/ and refresh CloudFront
 ```

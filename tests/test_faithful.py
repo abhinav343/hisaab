@@ -1,0 +1,30 @@
+from hisaab.faithful import amounts_in, for_model, inr, unsupported_amounts
+
+
+def test_indian_grouping():
+    assert inr(3394957.26) == "Rs 33,94,957"
+    assert inr(125000) == "Rs 1,25,000"
+    assert inr(999) == "Rs 999"
+    assert inr(-58289) == "-Rs 58,289"
+    assert inr(12345678901) == "Rs 12,34,56,78,901"
+
+
+def test_only_rupee_fields_are_formatted():
+    out = for_model({"portfolio_value": 3394957.0, "yearly_return_xirr_pct": 15.9, "number_of_funds": 4,
+                     "days_left_in_tax_year": 105, "units": 2630.5, "fee_saved_per_year": 11854.0,
+                     "items": [{"value": 1000.0}]})
+    assert out["portfolio_value"] == "Rs 33,94,957"
+    assert out["fee_saved_per_year"] == "Rs 11,854"
+    assert out["yearly_return_xirr_pct"] == 15.9 and out["number_of_funds"] == 4
+    assert out["days_left_in_tax_year"] == 105 and out["units"] == 2630.5
+    assert out["items"][0]["value"] == "Rs 1,000"
+
+
+def test_amounts_are_read_in_any_style():
+    assert amounts_in("Rs 1,25,000 and ₹58,289 and INR 300") == {125000, 58289, 300}
+
+
+def test_wrong_digit_is_caught():
+    tools = ['{"portfolio_value": "Rs 33,94,957"}']
+    assert unsupported_amounts("Your portfolio is Rs 33,94,057.", tools) == {3394057}
+    assert unsupported_amounts("Your portfolio is Rs 33,94,957.", tools) == set()

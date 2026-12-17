@@ -30,8 +30,12 @@ def handler(event, _context):
     metric("AskLatency", out["latency_s"] * 1000, "Milliseconds")
     metric("AskTokens", sum(out["usage"].values()) if out["usage"] else 0)
     if out["guardrail"]:
-        metric("GuardrailBlocked", 1)
+        metric("QuestionRefused", 1)
+    checked = out.get("checked") or {}
+    if checked.get("unsupported_amounts"):
+        metric("UnsupportedAmount", 1)
     log.info(json.dumps({"event": "ask", "id": rid, "tools": [t["tool"] for t in out["tools"]],
-                         "latency_s": out["latency_s"], "guardrail": out["guardrail"], "usage": out["usage"]}))
+                         "latency_s": out["latency_s"], "guardrail": out["guardrail"], "usage": out["usage"],
+                         "checked": checked}))
     return response(200, {"answer": out["answer"], "tools": out["tools"], "guardrail": out["guardrail"],
                           "latency_s": out["latency_s"], "usage": out["usage"]})
