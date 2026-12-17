@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-_NOT_RUPEES = ("pct", "percent", "days", "number_of", "funds", "units", "count", "date", "on")
+_NOT_RUPEES = ("pct", "percent", "days", "number_of", "funds", "units", "count", "date")
 
 
 def inr(x: float) -> str:
@@ -23,6 +23,8 @@ def inr(x: float) -> str:
 
 def _is_rupee_key(key: str) -> bool:
     k = key.lower()
+    if k.endswith("_on") or k == "when":
+        return False
     return not any(k == w or k.endswith("_" + w) or k.startswith(w + "_") or f"_{w}_" in k for w in _NOT_RUPEES)
 
 

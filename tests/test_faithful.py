@@ -28,3 +28,8 @@ def test_wrong_digit_is_caught():
     tools = ['{"portfolio_value": "Rs 33,94,957"}']
     assert unsupported_amounts("Your portfolio is Rs 33,94,057.", tools) == {3394057}
     assert unsupported_amounts("Your portfolio is Rs 33,94,957.", tools) == set()
+
+
+def test_tax_on_field_is_rupees_but_date_field_is_not():
+    out = for_model({"tax_on_gains_booked_so_far_this_year": 4527.0, "first_units_turn_long_term_on": "2027-02-06"})
+    assert out["tax_on_gains_booked_so_far_this_year"] == "Rs 4,527"

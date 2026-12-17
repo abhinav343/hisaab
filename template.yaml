@@ -13,7 +13,7 @@ Parameters:
   ModelId:
     Type: String
     Default: ""
-    Description: Model id; empty uses the provider's default (gemini-flash-lite-latest or Nova 2 Lite).
+    Description: Model id; empty uses the provider's default (gemini-3.5-flash-lite or Nova 2 Lite).
   GeminiKeyParam:
     Type: String
     Default: /hisaab/gemini-api-key

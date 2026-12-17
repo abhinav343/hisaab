@@ -26,7 +26,7 @@ from .safety import TIP_REPLY, is_tip_request, mask_pii
 
 PROVIDER = os.environ.get("HISAAB_PROVIDER", "gemini")
 MODEL_ID = os.environ.get("HISAAB_MODEL_ID") or (
-    "gemini-flash-lite-latest" if PROVIDER == "gemini" else "global.amazon.nova-2-lite-v1:0")
+    "gemini-3.5-flash-lite" if PROVIDER == "gemini" else "global.amazon.nova-2-lite-v1:0")
 REGION = os.environ.get("AWS_REGION", "ap-south-1")
 GUARDRAIL_ID = os.environ.get("HISAAB_GUARDRAIL_ID")
 GUARDRAIL_VERSION = os.environ.get("HISAAB_GUARDRAIL_VERSION", "DRAFT")
@@ -198,7 +198,7 @@ def ask(report: dict, question: str, history: list[dict] | None = None) -> dict:
                   system_prompt=SYSTEM_PROMPT + f"\nThis question is in {lang}. Reply only in {lang}.\n",
                   messages=history_to_messages(history or []), callback_handler=None)
     t0 = time.perf_counter()
-    result = agent(question)
+    result = agent(f"{question}\n\n(Reply in {lang}.)")
     text = mask_pii(str(result).strip())
     tool_texts = [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
     bad = unsupported_amounts(text, tool_texts)

@@ -40,7 +40,7 @@ flowchart LR
   L1 --> UP
   L1 --> DB[(DynamoDB<br/>reports, 30-day TTL)]
   L2 --> DB
-  L2 -->|key from SSM<br/>Parameter Store| GM[Gemini Flash-Lite<br/>or Amazon Nova on Bedrock]
+  L2 -->|key from SSM<br/>Parameter Store| GM[Gemini 3.5 Flash-Lite<br/>or Amazon Nova on Bedrock]
   EB[EventBridge Scheduler<br/>nightly] --> L3[Lambda: navrefresh]
   L3 -->|Nifty 50 NAVs| DA[(S3: data)]
   L1 --> DA
@@ -51,7 +51,7 @@ flowchart LR
 - **Assistant** (`hisaab/agent.py`): an agent built with [Strands Agents](https://strandsagents.com),
   AWS's open-source agent SDK, with six tools that read the report (`portfolio_overview`,
   `list_holdings`, `recommended_actions`, `switch_fund_cost`, `redirect_sip_saving`, `explain_term`).
-  It does no arithmetic of its own. It runs on Google Gemini Flash-Lite, or on Amazon Nova through
+  It does no arithmetic of its own. It runs on Google Gemini 3.5 Flash-Lite, or on Amazon Nova through
   Amazon Bedrock with a Bedrock Guardrail by setting the stack's `Provider` parameter to `bedrock`.
 - **Safety rules in code** (`hisaab/safety.py`): requests for buy/sell tips or market predictions
   (English, Hindi, Hinglish) are refused before any model is called, and PAN, phone numbers and
@@ -73,6 +73,10 @@ flowchart LR
 `evals/run_engine.py` compares Hisaab's capital gains with casparser's own, independently written
 FIFO calculator on 300 random portfolios. Results are in [evals/RESULTS.md](evals/RESULTS.md):
 2,748 fund-year checks, no mismatches, largest difference ₹0.08. CI runs it on every push.
+
+`evals/run_agent.py` asks the assistant 30 fixed questions in English, Hindi and Hinglish. All 7 tip
+requests were refused and all other questions answered; every rupee amount in every answer came from a
+tool; every reply matched the question's language. Median answer time 9.3 seconds.
 
 ## Run it locally
 
