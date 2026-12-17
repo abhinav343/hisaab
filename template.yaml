@@ -7,7 +7,7 @@ Description: >
 Parameters:
   ModelId:
     Type: String
-    Default: apac.amazon.nova-lite-v1:0
+    Default: global.amazon.nova-2-lite-v1:0
     Description: Bedrock model or inference profile used by the assistant.
   AsksPerReport:
     Type: Number
@@ -170,7 +170,7 @@ Resources:
       Events:
         Upload:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/upload, Method: POST } }
         Analyse: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/analyse, Method: POST } }
-        Report:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/report/{id}, Method: GET } }
+        Report:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: "/api/report/{id}", Method: GET } }
         Health:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /api/health, Method: GET } }
 
   AskFunction:

@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 from . import tools as T
 
-MODEL_ID = os.environ.get("HISAAB_MODEL_ID", "apac.amazon.nova-lite-v1:0")
+MODEL_ID = os.environ.get("HISAAB_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
 REGION = os.environ.get("AWS_REGION", "ap-south-1")
 GUARDRAIL_ID = os.environ.get("HISAAB_GUARDRAIL_ID")
 GUARDRAIL_VERSION = os.environ.get("HISAAB_GUARDRAIL_VERSION", "DRAFT")
