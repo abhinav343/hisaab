@@ -1,0 +1,9 @@
+﻿__pycache__/
+.pytest_cache/
+.venv/
+.aws-sam/
+build/
+*.pdf
+private/
+.env
+samconfig.local.toml
