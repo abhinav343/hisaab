@@ -27,6 +27,20 @@ class Realised:
         return self.units * (self.sale_per_unit - self.cost_per_unit)
 
 
+GRANDFATHER_BEFORE = date(2018, 2, 1)
+
+
+def tax_cost(bought: date, cost: float, price: float, nav_2018: float | None) -> float:
+    """Cost per unit for long-term equity tax when a unit is sold at `price`.
+
+    Units bought before 1 February 2018 are grandfathered: the cost is the higher of the actual
+    cost and the 31 January 2018 price, with that price capped at the sale price.
+    """
+    if nav_2018 is None or bought >= GRANDFATHER_BEFORE:
+        return cost
+    return max(cost, min(nav_2018, price))
+
+
 def _price(t: Txn) -> float:
     if t.nav:
         return abs(t.nav)

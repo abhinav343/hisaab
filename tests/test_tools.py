@@ -45,3 +45,42 @@ def test_overview_numbers_match_report(priya):
 def test_explain_known_and_unknown():
     assert "12.5%" in tools.explain("LTCG")["meaning"]
     assert "error" in tools.explain("quantum entanglement")
+
+
+def test_switch_next_year_uses_a_fresh_limit(priya):
+    r = tools.switch_cost(priya, "HDFC Mid Cap")
+    h = tools.find_fund(priya, "HDFC Mid Cap")
+    assert r["next_tax_year_starts_on"] == "2027-04-01"
+    assert r["tax_if_switched_fully_in_next_tax_year"] == round((h["lt_gain"] + h["st_gain"] - 125_000) * 0.125)
+
+
+def test_booking_advice_is_stated_in_words(priya):
+    def report(name):
+        data = json.loads((ROOT / "samples" / f"{name}.json").read_text())
+        return build_report(Portfolio.from_casparser(data), fund_pairs(), nav_history())
+    assert tools.harvest_note(priya).startswith("Yes")
+    assert tools.harvest_note(report("ananya")).startswith("Not yet") and "February 2027" in tools.harvest_note(report("ananya"))
+    assert tools.harvest_note(report("rakesh")).startswith("No.")
+
+
+def test_action_list_names_say_what_each_tax_covers(priya):
+    from hisaab.faithful import for_model
+    rows = for_model(tools.action_list(priya))
+    elss = next(r for r in rows if r["kind"] == "switch")
+    assert elss["tax_on_this_step"] == "Rs 0"
+    assert elss["tax_if_the_whole_fund_moved_today_instead"] == "Rs 6,219"
+    assert elss["units_to_move"] == 2630
+    # every figure except unit counts reaches the model as finished text
+    assert not [k for r in rows for k, v in r.items()
+                if isinstance(v, (int, float)) and not isinstance(v, bool) and k != "units_to_move"]
+
+
+def test_debt_funds_use_a_lower_growth_rate():
+    data = json.loads((ROOT / "samples" / "rakesh.json").read_text())
+    r = build_report(Portfolio.from_casparser(data), fund_pairs(), nav_history())
+    debt = tools.switch_cost(r, "HDFC Short Term")
+    assert debt["assumption"].startswith("7%")
+    action = next(a for a in r["actions"] if a["kind"] == "switch_debt")
+    item = next(i for i in r["leak"]["items"] if "Short Term" in i["name"])
+    assert round(action["saves_10y"]) == round(item["ten_year"]) < 18_000
+    assert tools.action_list(r)[0]["note"].startswith("Optional")

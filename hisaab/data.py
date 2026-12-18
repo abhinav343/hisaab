@@ -16,6 +16,12 @@ def fund_pairs() -> dict:
     return json.loads((DATA_DIR / "fund_pairs.json").read_text())
 
 
+@lru_cache(maxsize=1)
+def nav_2018() -> dict:
+    """ISIN or AMFI code -> NAV on 31 January 2018, for grandfathered equity units."""
+    return json.loads((DATA_DIR / "nav_20180131.json").read_text())
+
+
 def parse_nav(raw: dict) -> dict[date, float]:
     return {date.fromisoformat(d): float(v) for d, v in raw["nav"].items()}
 

@@ -6,17 +6,24 @@
 <title>Hisaab 2026 · your money's year, and what to do before 31 March</title>
 <meta name="description" content="Upload your mutual fund statement (CAS). See your real return, what regular plans cost you, how much tax-free gain you have left, and a short list of things to do before 31 March.">
 <meta property="og:title" content="Hisaab 2026">
-<meta property="og:description" content="Your money's year, and what to do before 31 March.">
+<meta property="og:description" content="Your mutual funds' year in one page, and what to do before 31 March.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dsokpge2wcdii.cloudfront.net/">
+<meta property="og:image" content="https://dsokpge2wcdii.cloudfront.net/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C1121F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C1121F'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23FFB703' font-family='serif'%3E%E0%A4%B9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
+<a class="skip" href="#upload">Skip to upload</a>
 <header class="cover" id="top">
   <div class="cover-inner">
+    <p class="stamp" id="stamp" hidden><b id="stamp-days"></b><span>days to 31 March</span></p>
     <p class="kicker">Year-end review · tax year ends 31 March 2027</p>
     <h1><span class="deva" lang="hi">हिसाब</span> <span class="year">2026</span></h1>
     <p class="lede">Your mutual funds' year in one page. Your real return, what regular plans quietly cost you,
@@ -33,11 +40,12 @@
         <input type="password" id="password" required placeholder="the one you set when requesting it">
       </label>
       <button type="submit" class="go">Do my hisaab</button>
-      <p class="fine"><a href="#how-cas">How do I get my CAS?</a> It's free and takes two minutes.</p>
+      <p class="fine"><a href="#how-cas">How do I get my CAS?</a> It's free and takes two minutes.
+        <button type="button" id="use-demo" class="link">No statement handy? Try the upload with our sample PDF</button></p>
     </form>
 
     <div class="samples">
-      <p>Or try it with a sample investor:</p>
+      <p>Or open a sample report in one click:</p>
       <button data-sample="priya"><b>Priya, 29</b><span>3 SIPs her bank set up in regular plans</span></button>
       <button data-sample="rakesh"><b>Rakesh, 52</b><span>lump sums through an agent since 2015</span></button>
       <button data-sample="ananya"><b>Ananya, 24</b><span>first year of SIPs, all direct</span></button>
@@ -53,12 +61,29 @@
 
 <div id="status" class="status" role="status" aria-live="polite" hidden></div>
 
+<nav id="report-nav" class="report-nav" aria-label="Report sections" hidden>
+  <div>
+    <b id="nav-who"></b>
+    <a href="#s-year">Year</a><a href="#s-bench">Index</a><a href="#s-leak">Fees</a><a href="#s-tax">Tax-free</a>
+    <a href="#s-actions" class="key" id="nav-todo">To do</a><a href="#s-ask">Ask</a><a href="#s-holdings">Funds</a>
+  </div>
+</nav>
+
 <main id="report" hidden>
   <section class="page" id="s-year">
     <p class="section-no">01 · Your year</p>
     <h2 id="year-head"></h2>
     <div class="ledger-strip" id="year-strip"></div>
     <p class="note" id="year-note"></p>
+    <div class="twelve">
+      <div class="twelve-text">
+        <h3 id="cal-head"></h3>
+        <div class="months" id="months"></div>
+        <p class="note">Share your year without sharing your money: the card has no rupee amounts and no fund names.</p>
+        <button id="card-save" class="ghost">Save my 2026 card</button>
+      </div>
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="Your 2026 card"></canvas>
+    </div>
   </section>
 
   <section class="page" id="s-bench">
@@ -86,10 +111,12 @@
     <div class="actions-inner">
       <p class="section-no">05 · Before 31 March</p>
       <h2 id="act-head"></h2>
+      <p class="order" id="act-order"></p>
       <ol id="act-list" class="act-list"></ol>
       <div class="act-tools">
         <button id="ics" class="ghost">Add a 15 March reminder to my calendar</button>
         <button id="share" class="ghost">Copy a private link to this report</button>
+        <button id="print" class="ghost">Save as PDF</button>
       </div>
       <p class="fine dark">Hisaab explains costs and tax rules for funds you already hold. It is not investment advice.
         Check exit loads and your own tax position before you sell anything.</p>
@@ -99,12 +126,12 @@
   <section class="ask-sec" id="s-ask">
     <div class="ask-inner">
       <p class="section-no">06 · Ask Hisaab</p>
-      <h2>Ask about your own funds. In English or Hindi.</h2>
-      <p class="sub">Every number in an answer comes from the same calculations as this page. You can see which ones it used.</p>
+      <h2>Ask about your own funds. In English, Hindi or Hinglish.</h2>
+      <p class="sub">Answers use the same calculations as this page. Every rupee amount is checked against your report before you see it.</p>
       <div class="chips" id="chips"></div>
       <div id="chat" class="chat" aria-live="polite"></div>
       <form id="ask" class="ask-form">
-        <input id="q" maxlength="500" placeholder="e.g. What happens if I switch my HDFC fund today?" autocomplete="off">
+        <input id="q" aria-label="Your question" maxlength="500" placeholder="e.g. What happens if I switch my HDFC fund today?" autocomplete="off">
         <button type="submit">Ask</button>
       </form>
     </div>
@@ -134,12 +161,14 @@
   <div>
     <p><b>How the numbers are made.</b> Returns are XIRR on your actual cash flows. "Doing nothing clever" puts the same rupees, on the same dates,
       into UTI Nifty 50 Index Fund (Direct). Regular-plan cost uses the measured yearly gap between each fund's regular and direct plans
-      (AMFI NAV data, 1,129 funds), and assumes 12% a year before costs for the 10-year figure. Tax rules: equity gains on units held more than
-      12 months are tax-free up to Rs 1,25,000 a tax year, then 12.5%; shorter holdings 20%; units are matched first in, first out.</p>
-    <p>Data: AMFI via mfapi.in. Statement reading: casparser (MIT). Runs on AWS in Mumbai.</p>
+      (AMFI NAV data, 1,129 funds), and assumes 12% a year before costs for the 10-year figure (7% for debt funds). Tax rules: equity gains on units held more than
+      12 months are tax-free up to Rs 1,25,000 a tax year, then 12.5%; shorter holdings 20%; units are matched first in, first out.
+      Equity units bought before 1 February 2018 use their 31 January 2018 price as the cost. Debt units bought before April 2023 and held over
+      24 months are taxed at 12.5%, newer ones at your slab rate. Cess (4%) and surcharge are not included.</p>
+    <p>Data: AMFI via mfapi.in. Statement reading: casparser (MIT). Runs on AWS in Mumbai. <a href="https://github.com/abhinav343/hisaab" rel="noopener" target="_blank">Source code</a>.</p>
   </div>
 </footer>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

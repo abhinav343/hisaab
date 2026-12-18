@@ -12,8 +12,13 @@ from dataclasses import dataclass
 from .model import Portfolio
 
 MEDIAN_GAP_PP = 1.32
-ASSUMED_RETURN = 0.12
+ASSUMED_RETURN = 0.12        # equity funds, a year, before costs
+ASSUMED_DEBT_RETURN = 0.07   # debt funds
 YEARS = 10
+
+
+def assumed_return(fund_type: str) -> float:
+    return ASSUMED_RETURN if fund_type == "EQUITY" else ASSUMED_DEBT_RETURN
 
 
 @dataclass
@@ -24,6 +29,7 @@ class Leak:
     direct_name: str | None
     direct_amfi: str | None
     estimated: bool
+    growth: float = ASSUMED_RETURN
 
     @property
     def annual(self) -> float:
@@ -32,7 +38,7 @@ class Leak:
     @property
     def ten_year(self) -> float:
         g = self.gap_pp / 100
-        return self.value * ((1 + ASSUMED_RETURN) ** YEARS - (1 + ASSUMED_RETURN - g) ** YEARS)
+        return self.value * ((1 + self.growth) ** YEARS - (1 + self.growth - g) ** YEARS)
 
 
 def regular_leak(p: Portfolio, pairs: dict) -> list[Leak]:
@@ -43,8 +49,8 @@ def regular_leak(p: Portfolio, pairs: dict) -> list[Leak]:
         pair = (pairs.get(str(h.amfi)) if h.amfi else None) or (pairs.get(str(h.isin)) if h.isin else None)
         if pair:
             out.append(Leak(h.name, h.value, float(pair["gap_pp"]), pair.get("direct_name"),
-                            str(pair.get("direct_amfi")), False))
+                            str(pair.get("direct_amfi")), False, assumed_return(h.fund_type)))
         else:
-            out.append(Leak(h.name, h.value, MEDIAN_GAP_PP, None, None, True))
+            out.append(Leak(h.name, h.value, MEDIAN_GAP_PP, None, None, True, assumed_return(h.fund_type)))
     out.sort(key=lambda l: -l.annual)
     return out

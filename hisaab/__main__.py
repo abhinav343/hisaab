@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from .data import fund_pairs, nav_history
+from .load import read_cas
 from .model import Portfolio
 from .report import build_report
 
@@ -15,9 +16,7 @@ def main(argv: list[str]) -> None:
         sys.exit(__doc__)
     path = Path(argv[0])
     if path.suffix.lower() == ".pdf":
-        import casparser
-        data = casparser.read_cas_pdf(str(path), argv[1] if len(argv) > 1 else "", output="dict")
-        data = json.loads(json.dumps(data, default=str))
+        data = read_cas(str(path), argv[1] if len(argv) > 1 else "")
     else:
         data = json.loads(path.read_text())
     report = build_report(Portfolio.from_casparser(data), fund_pairs(), nav_history())

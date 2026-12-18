@@ -6,8 +6,9 @@ must come from one of these functions. That rule is checked in evals/.
 from __future__ import annotations
 
 import difflib
+from datetime import date, datetime, timedelta, timezone
 
-from .costs import ASSUMED_RETURN, YEARS
+from .costs import YEARS, assumed_return
 from .plan import sip_future_value
 
 GLOSSARY = {
@@ -51,6 +52,25 @@ def find_fund(report: dict, query: str) -> dict | None:
     return scored[0] if scored and words & set(scored[0]["name"].lower().split()) else None
 
 
+def days_left(report: dict, today: date | None = None) -> int:
+    """Days from today (in India) to the end of the report's tax year, never below zero."""
+    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    return max(0, (date.fromisoformat(report["tax_year"]["end"]) - today).days)
+
+
+def harvest_note(report: dict) -> str:
+    """Can tax-free gains be booked now? Said in words, so the model does not have to infer it."""
+    t = report["tax"]
+    first = min((h["st_turns_lt_on"] for h in report["holdings"] if h.get("st_turns_lt_on")), default=None)
+    if t["headroom"] <= 0:
+        return ("No. This year's tax-free limit is used up, so any more long-term gain booked before the tax year "
+                "ends is taxed at 12.5%. A fresh limit starts on 1 April.")
+    if t["harvestable_gain"] <= 0:
+        when = f" The first units turn long-term on {date.fromisoformat(first):%d %B %Y}." if first else ""
+        return "Not yet. No units have been held for over 12 months, so there is no long-term gain to book." + when
+    return "Yes. There are long-term gains that can be booked inside the tax-free limit left this year."
+
+
 def overview(report: dict) -> dict:
     s, b, t = report["summary"], report.get("benchmark"), report["tax"]
     out = {
@@ -60,13 +80,15 @@ def overview(report: dict) -> dict:
         "number_of_funds": s["funds"], "regular_plan_funds": s["regular_funds"],
         "regular_plan_cost_per_year": _r(report["leak"]["annual"]),
         "regular_plan_cost_over_10_years": _r(report["leak"]["ten_year"]),
+        "tax_free_long_term_gain_limit_per_year": _r(t["exemption"]),
         "tax_free_long_term_gain_left_this_year": _r(t["headroom"]),
         "long_term_gain_already_booked_this_year": _r(t["realised_ltcg"]),
-        "tax_on_gains_booked_so_far_this_year": _r(t["tax_due_so_far"]),
+        "estimated_tax_owed_but_not_yet_paid_on_gains_booked_this_year": _r(t["tax_due_so_far"]),
         "long_term_gain_you_could_book_now": _r(t["harvestable_gain"]),
+        "can_tax_free_gains_be_booked_now": harvest_note(report),
         "first_units_turn_long_term_on": min((h["st_turns_lt_on"] for h in report["holdings"]
                                               if h.get("st_turns_lt_on")), default=None),
-        "days_left_in_tax_year": report["tax_year"]["days_left"],
+        "days_left_in_tax_year": days_left(report),
     }
     if b:
         out.update({"same_money_in_nifty_50_index_fund_would_be": _r(b["index_value"]),
@@ -86,13 +108,34 @@ def holdings(report: dict) -> list[dict]:
             for h in report["holdings"]]
 
 
+# Plan field -> the name the model sees. Each name says exactly what the figure covers.
+ACTION_FIELDS = {
+    "fund": "fund", "target": "move_to", "monthly": "monthly_sip", "units": "units_to_move",
+    "amount": "value_to_move", "gain_used": "gain_booked_by_this_step",
+    "tax_now": "tax_on_this_step", "tax_if_all_now": "tax_if_the_whole_fund_moved_today_instead",
+    "slab_gain": "gain_taxed_at_income_slab", "gain_left": "gain_still_inside",
+    "tax_if_all_at_once": "tax_if_moved_all_at_once_in_one_tax_year",
+    "saves_per_year": "fees_saved_per_year", "saves_10y": "extra_money_after_10_years",
+    "future_tax_saved": "future_tax_saved", "tax_saved_now": "tax_saved_now",
+    "when": "do_this_from_date", "relocks": "new_units_locked_for_3_years",
+}
+
+
 def action_list(report: dict) -> list[dict]:
     out = []
-    for a in report["actions"]:
-        out.append({k: (_r(v) if isinstance(v, float) else v) for k, v in a.items()
-                    if k in ("kind", "fund", "target", "monthly", "units", "amount", "gain_used",
-                             "saves_per_year", "saves_10y", "future_tax_saved", "tax_saved_now",
-                             "tax_if_all_now", "when", "relocks") and v not in (None, 0, 0.0, False)})
+    for step, a in enumerate(report["actions"], 1):
+        row = {"order": f"step {step}", "kind": a["kind"]}
+        for k, label in ACTION_FIELDS.items():
+            v = a.get(k)
+            if v not in (None, 0, 0.0, False):
+                row[label] = int(_r(v)) if isinstance(v, float) else v
+        if a["kind"] == "redirect_sip":
+            row["sip_total_per_year"] = row.pop("value_to_move", None)
+        if a["kind"] == "switch_debt":
+            row["note"] = "Optional. Weigh the tax due now against the small yearly fee before doing this."
+        if a["kind"] in ("switch", "redirect_sip"):
+            row.setdefault("tax_on_this_step", 0)
+        out.append(row)
     return out
 
 
@@ -114,9 +157,19 @@ def switch_cost(report: dict, fund: str) -> dict:
         tax_st = st_gain * t["stcg_rate"]
         tax_note = "Equity fund: long-term gain above the tax-free limit at 12.5%, short-term gain at 20%."
     else:
+        slab = max(0.0, h.get("debt_slab_gain") or 0)
         tax_lt = tax_st = None
-        tax_note = "Debt fund: the gain is added to your income and taxed at your slab rate."
-    ten = value * ((1 + ASSUMED_RETURN) ** YEARS - (1 + ASSUMED_RETURN - gap) ** YEARS)
+        if slab <= 0:
+            tax_lt, tax_st = max(0.0, h.get("debt_lt_gain") or 0) * t["ltcg_rate"], 0.0
+        tax_note = ("Debt fund: units bought before 1 April 2023 and held over 24 months are taxed at 12.5%, with no "
+                    "tax-free limit." if slab <= 0 else
+                    "Debt fund: gain on units bought from 1 April 2023 is added to your income and taxed at your slab rate.")
+    year_end = date.fromisoformat(report["tax_year"]["end"])
+    next_year_tax = None
+    if h["type"] == "EQUITY":      # once every unit is long-term, with a fresh tax-free limit
+        next_year_tax = max(0.0, lt_gain + st_gain - t["exemption"]) * t["ltcg_rate"]
+    growth = assumed_return(h["type"])
+    ten = value * ((1 + growth) ** YEARS - (1 + growth - gap) ** YEARS)
     return {
         "fund": h["name"], "value": _r(value), "extra_cost_pct_per_year": round(gap * 100, 2),
         "fee_saved_per_year": _r(value * gap), "fee_saved_over_10_years": _r(ten),
@@ -124,9 +177,11 @@ def switch_cost(report: dict, fund: str) -> dict:
         "locked_elss_units": h.get("locked_units") or 0,
         "tax_free_limit_left": _r(headroom),
         "tax_if_switched_fully_today": None if tax_lt is None else _r(tax_lt + tax_st),
+        "next_tax_year_starts_on": (year_end + timedelta(days=1)).isoformat(),
+        "tax_if_switched_fully_in_next_tax_year": _r(next_year_tax),
         "tax_note": tax_note,
         "units_turn_long_term_on": h.get("st_turns_lt_on"),
-        "assumption": f"{int(ASSUMED_RETURN * 100)}% yearly return before costs, for the 10-year figure.",
+        "assumption": f"{growth * 100:.0f}% yearly return before costs, for the 10-year figure.",
     }
 
 
@@ -141,7 +196,8 @@ def sip_redirect(report: dict, fund: str) -> dict:
     if h["plan"] == "direct":
         return {"fund": h["name"], "note": "This SIP already goes into a direct plan."}
     gap = (h.get("gap_pp") or report["leak"]["median_gap_pp"]) / 100
-    ten = sip_future_value(monthly, ASSUMED_RETURN) - sip_future_value(monthly, ASSUMED_RETURN - gap)
+    growth = assumed_return(h["type"])
+    ten = sip_future_value(monthly, growth) - sip_future_value(monthly, growth - gap)
     return {"fund": h["name"], "monthly_sip": _r(monthly), "saved_in_first_year": _r(monthly * 12 * gap),
             "extra_wealth_after_10_years": _r(ten), "tax_cost": 0,
             "how": "Start a new SIP in the direct plan and stop the regular one. No units are sold, so no tax."}

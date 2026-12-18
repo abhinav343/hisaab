@@ -13,7 +13,7 @@ from datetime import timedelta
 
 from .costs import Leak, regular_leak
 from .model import Portfolio
-from .tax import LTCG_RATE, STCG_RATE, TaxView, harvest, units_for_gain
+from .tax import EXEMPTION, LTCG_RATE, STCG_RATE, TaxView, harvest, units_for_gain
 
 
 @dataclass
@@ -25,6 +25,9 @@ class Action:
     gain_used: float = 0.0
     tax_now: float = 0.0
     tax_if_all_now: float = 0.0
+    gain_left: float = 0.0           # switch_later: gain still inside the units left to move
+    tax_if_all_at_once: float = 0.0  # switch_later: tax if they all move in one tax year
+    slab_gain: float = 0.0           # switch_debt: the part of the gain taxed at the income slab
     saves_per_year: float = 0.0
     saves_10y: float = 0.0
     future_tax_saved: float = 0.0
@@ -61,6 +64,7 @@ def _switch_actions(p: Portfolio, leaks: list[Leak], view: TaxView, headroom: fl
         if h.fund_type != "EQUITY":
             gain = max(0.0, ft.unrealised_gain)
             out.append(Action("switch_debt", h.name, h.units, h.value, gain_used=gain,
+                              tax_now=max(0.0, ft.debt_lt_gain) * LTCG_RATE, slab_gain=max(0.0, ft.debt_slab_gain),
                               saves_per_year=leak.annual, saves_10y=leak.ten_year, target=target))
             continue
         if ft.lt_units > 1e-9 and (headroom > 1.0 or ft.lt_gain <= 0):
@@ -82,8 +86,13 @@ def _switch_actions(p: Portfolio, leaks: list[Leak], view: TaxView, headroom: fl
                 dates.append(view.end + timedelta(days=1))
             if ft.st_turns_lt_on:
                 dates.append(ft.st_turns_lt_on)
+            if not dates and ft.unlocks_on:            # everything left is locked ELSS
+                dates.append(ft.unlocks_on)
             when = max(dates).isoformat() if dates else None
-            out.append(Action("switch_later", h.name, rest, rest * h.nav,
+            booked = out[-1].gain_used if switched_now else 0.0
+            gain_left = max(0.0, ft.unrealised_gain - booked)
+            out.append(Action("switch_later", h.name, rest, rest * h.nav, gain_left=gain_left,
+                              tax_if_all_at_once=max(0.0, gain_left - EXEMPTION) * LTCG_RATE,
                               saves_per_year=leak.annual * share, saves_10y=leak.ten_year * share,
                               target=target, when=when, relocks=h.is_elss))
     return out, headroom
@@ -104,7 +113,7 @@ def active_sip(h, as_of) -> float:
 
 
 def _redirect_sip_actions(p: Portfolio, leaks: list[Leak]) -> list[Action]:
-    from .costs import ASSUMED_RETURN
+    from .costs import assumed_return
     holdings = {h.name: h for h in p.holdings}
     out = []
     for leak in leaks:
@@ -112,8 +121,8 @@ def _redirect_sip_actions(p: Portfolio, leaks: list[Leak]) -> list[Action]:
         monthly = active_sip(h, p.as_of)
         if monthly <= 0:
             continue
-        g = leak.gap_pp / 100
-        ten = sip_future_value(monthly, ASSUMED_RETURN) - sip_future_value(monthly, ASSUMED_RETURN - g)
+        g, growth = leak.gap_pp / 100, assumed_return(h.fund_type)
+        ten = sip_future_value(monthly, growth) - sip_future_value(monthly, growth - g)
         out.append(Action("redirect_sip", h.name, 0.0, monthly * 12, monthly=monthly,
                           saves_per_year=monthly * 12 * g, saves_10y=ten,
                           target=leak.direct_name or "the direct plan of the same fund", relocks=h.is_elss))
@@ -139,7 +148,7 @@ def _harvest_actions(p: Portfolio, view: TaxView, headroom: float, skip: set[str
 
 
 def _loss_actions(p: Portfolio, view: TaxView) -> list[Action]:
-    taxable_lt = max(0.0, view.realised_ltcg - 125_000)
+    taxable_lt = max(0.0, view.realised_ltcg - EXEMPTION)
     taxable_st = max(0.0, view.realised_stcg)
     if taxable_lt + taxable_st <= 0:
         return []

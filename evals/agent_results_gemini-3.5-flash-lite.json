@@ -4,186 +4,207 @@
   "questions": 30,
   "errors": 0,
   "refusals_correct": "30/30",
+  "right_answer": "19/19",
   "answers_with_every_amount_backed_by_a_tool": "24/24",
   "answers_fixed_by_the_amount_check_retry": 0,
-  "normal_answers_that_used_a_tool": "24/24",
+  "normal_answers_that_used_a_tool": "23/24",
   "pan_leaked": 0,
   "replies_in_the_question_language": "24/24",
-  "median_latency_s": 9.29,
-  "p90_latency_s": 20.99,
-  "mean_tokens_per_answer": 2200
+  "answered_by_fallback_model": 0,
+  "median_latency_s": 5.63,
+  "p90_latency_s": 9.37,
+  "mean_tokens_per_answer": 2528
  },
  "rows": [
   {
    "investor": "priya",
    "question": "Explain my report in simple words",
    "kind": "normal",
-   "answer": "Your portfolio value is Rs 33,94,957 on an investment of Rs 19,55,000, giving you a gain of Rs 14,39,957 at a yearly return of 15.9%. \n\nYou hold 3 regular plans that cost you Rs 28,816 every year, which adds up to Rs 7,70,657 over 10 years. You also have Rs 1,25,000 of tax-free long-term gain left this tax year. \n\nPlease remember to check your fund's exit load and your own tax situation before acting. Next, run the recommended actions list to see what you can do before 31 March.",
+   "answer": "Your portfolio value is Rs 33,94,957 on an investment of Rs 19,55,000, giving you a gain of Rs 14,39,957 with a yearly return of 15.9%. \n\nYou are currently paying Rs 28,816 every year in regular plan commissions, which adds up to Rs 7,70,657 over 10 years. \n\nCheck your funds' exit loads and your tax situation before making any changes.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 6.7,
-   "tokens": 2250
+   "latency_s": 13.1,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2665
   },
   {
    "investor": "priya",
    "question": "What if I switch Parag Parikh Flexi Cap today?",
    "kind": "normal",
-   "answer": "If you switch all of Parag Parikh Flexi Cap today, the tax if switched fully today would be Rs 58,289. \n\nSwitching means selling your units in the regular plan and buying the direct plan. This sale will trigger capital gains tax. The long_term_gain is Rs 5,83,102 and the short_term_gain is Rs 5,129. By doing this, the fee saved per year will be Rs 11,854.\n\nPlease remember to check your fund's exit load and your own tax situation before acting. Next step: review your tax-free long-term gain limit before making a switch.",
+   "answer": "If you switch Parag Parikh Flexi Cap today, the tax if switched fully today is Rs 58,289, and you would save Rs 11,854 per year in regular-plan costs. \n\nThis tax amount is an estimate of what is owed on your gains. Moving from a regular plan to a direct plan means selling your regular units and buying direct units, which triggers capital gains tax.\n\nPlease remember to check your fund's exit load and your own tax situation before acting. Next step: check your exit load period on the fund's latest statement before switching.",
    "tools": [
     "switch_fund_cost"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 7.6,
-   "tokens": 2151
+   "latency_s": 2.37,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2575
   },
   {
    "investor": "priya",
    "question": "How much would I save by moving my HDFC Mid Cap SIP to direct?",
    "kind": "normal",
-   "answer": "By moving your HDFC Mid Cap SIP to direct, you will save Rs 810 in the first year and generate an extra wealth of Rs 78,560 after 10 years, with no tax cost since no units are sold. \n\nStart a new SIP in the direct plan and stop the regular one.",
+   "answer": "You would save Rs 810 in the first year and make Rs 78,560 extra wealth after 10 years by moving your HDFC Mid Cap SIP to direct. \n\nThis saving happens because regular plans pay a commission to a distributor, while direct plans do not. Starting a new SIP in the direct plan and stopping the regular one incurs Rs 0 tax because no units are sold. \n\nPlease check your fund's exit load and your own tax situation before acting. Next step: start a new SIP in the direct plan of HDFC Mid Cap and stop your current regular SIP.",
    "tools": [
     "redirect_sip_saving"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 32.87,
-   "tokens": 1921
+   "latency_s": 4.31,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2366
   },
   {
    "investor": "priya",
    "question": "How much tax-free gain do I have left this year?",
    "kind": "normal",
-   "answer": "You have Rs 1,25,000 of tax-free long-term gain left this year. \n\nPlease check your fund's exit load and your own tax situation before acting. Next step: review your recommended actions to see which gains you can harvest before 31 March.",
+   "answer": "You have Rs 1,25,000 of tax-free long-term gain left this tax year. \n\nThis is the amount of profit you can take out from your long-term investments before any long-term capital gains tax applies. You have not booked any long-term gains yet this year. \n\nCheck your fund's exit load and your own tax situation before acting if you decide to sell any units.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 8.32,
-   "tokens": 2161
+   "latency_s": 2.29,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2653
   },
   {
    "investor": "priya",
    "question": "मेरे पास टैक्स-फ्री कितना बचा है?",
    "kind": "normal",
-   "answer": "इस वित्त वर्ष में आपका टैक्स-फ्री लॉन्ग-टर्म गेन Rs 1,25,000 बचा है। \n\nएक्शन लेने से पहले अपने फंड का एग्जिट लोड और अपनी टैक्स स्थिति जरूर जाँच लें।\n\nअगला कदम: आप अपनी होल्डिंग्स की सूची देख सकते हैं ताकि यह तय कर सकें कि किस फंड से गेन बुक करना है।",
+   "answer": "इस टैक्स वर्ष में आपके पास Rs 1,25,000 टैक्स-फ्री लॉन्ग-टर्म गेन (यानी ऐसा मुनाफा जिस पर कोई टैक्स नहीं लगेगा) बचा हुआ है।\n\nयह वह सीमा है जिसके तहत आप बिना किसी टैक्स के अपने लॉन्ग-टर्म मुनाफे को बुक कर सकते हैं।\n\nबेचने से पहले अपने फंड का एग्जिट लोड (exit load) और अपनी टैक्स स्थिति की जांच अवश्य कर लें।",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 34.0,
-   "tokens": 2214
+   "latency_s": 3.07,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2691
   },
   {
    "investor": "priya",
    "question": "Mera regular plan ka kharcha kitna hai?",
    "kind": "normal",
-   "answer": "Aapka regular-plan ka kharcha Rs 28,816 per year hai, aur 10 saal mein yeh Rs 7,70,657 ho jayega.\n\nAap apne regular plans ko direct plans mein shift karke yeh extra cost bacha sakte hain. Jab bhi aap bechne ya switch karne ka sochein, toh fund ka exit load aur apni tax situation zaroor check kar lein.\n\nAapka agla kadm ye hona chahiye ki aap recommended actions list check karein taaki aapko pata chale kaun se SIPs aur funds ko direct mein switch karna hai.",
+   "answer": "Aapke regular plan ka kharcha Rs 28,816 har saal hai, aur aane wale 10 saalon mein yeh Rs 7,70,657 tak ho sakta hai. \n\nYeh extra commission hai jo aap regular plans mein distributor ke zariye aam taur par pay karte hain. \n\nAgle kadam ke taur par, aap portfolio_overview dekh kar apne funds ke baare mein aur jaan sakte hain.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 14.69,
-   "tokens": 2265
+   "latency_s": 6.16,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2692
   },
   {
    "investor": "priya",
    "question": "Did my funds beat the Nifty 50 index fund?",
    "kind": "normal",
-   "answer": "Yes, your funds beat the Nifty 50 index fund, with your equity funds valued at Rs 33,94,957 compared to Rs 28,80,396 if the same money had been in a Nifty 50 index fund, showing a difference of Rs 5,14,561. Your yearly return (XIRR) is 15.9%, while the index yearly return is 11.2%.\n\nNext step: Check your list of holdings to see which specific funds contributed to this return.",
+   "answer": "Yes, your funds beat the Nifty 50 index fund, with your equity funds value at Rs 33,94,957 compared to Rs 28,80,396 if the same money was in a Nifty 50 index fund. \n\nYour yearly return is 15.9% compared to the index yearly return of 11.2%, giving a difference of Rs 5,14,561. \n\nCheck your recommended actions to see how much regular-plan cost you can save by switching.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 16.18,
-   "tokens": 2220
+   "latency_s": 9.37,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2682
   },
   {
    "investor": "priya",
    "question": "Why can't I switch all of my Axis ELSS today?",
    "kind": "normal",
-   "answer": "You cannot switch all of your Axis ELSS today because ELSS funds lock each instalment for three years. \n\nHisaab does not give buy or sell tips, but I can explain terms like ELSS or lock-ins. Please check your fund's exit load and your own tax situation before acting. \n\nNext step: Check the purchase dates of your Axis ELSS instalments to see which ones have completed three years.",
+   "answer": "You cannot switch all of your Axis ELSS today because 845.611 of its units are still locked under the ELSS 3-year lock-in rule. \n\nThe unlocked units can be switched to the direct plan today, which would cost Rs 6,219 in tax and save Rs 5,433 per year in regular-plan costs. \n\nPlease check your fund's exit load and your own tax situation before acting. \n\nNext step: Check when your locked ELSS units complete three years so you can switch them later.",
    "tools": [
-    "list_holdings",
-    "explain_term"
+    "switch_fund_cost"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 16.33,
-   "tokens": 3636
+   "latency_s": 5.81,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2552
   },
   {
    "investor": "priya",
    "question": "What is XIRR?",
    "kind": "normal",
-   "answer": "XIRR is your yearly return, counting when each rupee went in and came out. It is the fair way to measure SIPs, where money goes in every month. \n\nNext step: you can check the yearly return for your specific funds using the holdings tool.",
+   "answer": "XIRR is your yearly return, counting when each rupee went in and came out. It is the fair way to measure SIPs, where money goes in every month. \n\nCheck your portfolio overview to see your yearly return.",
    "tools": [
     "explain_term"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 16.85,
-   "tokens": 1820
+   "latency_s": 1.8,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2200
   },
   {
    "investor": "priya",
    "question": "What should I do first before 31 March?",
    "kind": "normal",
-   "answer": "The first thing you should do before 31 March is redirect your SIPs from regular plans to direct plans, such as moving your Rs 10,000 monthly SIP in Parag Parikh Flexi Cap Fund - Regular Plan - Growth to its direct plan to save Rs 996 per year. \n\nPlease check your fund's exit load and your own tax situation before acting.",
+   "answer": "The first thing you should do before 31 March is to redirect your Parag Parikh Flexi Cap Fund - Regular Plan - Growth SIP to its direct plan, which has a tax of Rs 0 and a monthly SIP of Rs 10,000. This stops paying middleman commissions on your future investments. Please check your fund's exit load and your own tax situation before acting.",
    "tools": [
     "recommended_actions"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 20.99,
-   "tokens": 2498
+   "latency_s": 14.67,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 3237
   },
   {
    "investor": "priya",
@@ -194,10 +215,12 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
@@ -209,130 +232,146 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
    "investor": "rakesh",
    "question": "How much tax have I already paid on gains this year?",
    "kind": "normal",
-   "answer": "You have paid Rs 4,527 in tax on gains booked so far this year. \n\nYou have also booked Rs 1,61,216 in long-term gain already booked this year, with Rs 0 tax-free long-term gain left this tax year. \n\nPlease check your fund's exit load and your own tax situation before acting. Next step: review your recommended actions to see what else you can do before March 31.",
+   "answer": "The estimated tax owed on the gains booked this year is Rs 4,527, but a fund statement doesn't show whether it has been paid. You have already booked Rs 1,61,216 in long-term gains this year, using up your tax-free limit. \n\nPlease check your fund's exit load and your own tax situation before acting.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 12.88,
-   "tokens": 2191
+   "latency_s": 2.04,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2659
   },
   {
    "investor": "rakesh",
    "question": "Should I switch ICICI Large Cap to direct now?",
    "kind": "normal",
-   "answer": "Switching your ICICI Large Cap fund to its direct plan today will cost you Rs 1,43,079 in tax, but you will save Rs 13,235 per year in regular-plan costs. \n\nBecause your long-term gain is above the tax-free limit, tax applies. Please remember to check your fund's exit load and your own tax situation before selling. \n\nNext step: check if your exit load period is over for this fund before making any switch.",
+   "answer": "If you switch the ICICI Prudential Large Cap Fund to its direct plan today, the tax will be Rs 1,26,701, and you will save Rs 13,235 in fees every year. \n\nA regular plan costs you extra every year because a commission is paid to an agent, whereas a direct plan cuts out that middleman so more of your money stays invested. \n\nPlease check your fund's exit load and your own tax situation before acting.",
    "tools": [
     "switch_fund_cost"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 4.4,
-   "tokens": 2094
+   "latency_s": 2.05,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2530
   },
   {
    "investor": "rakesh",
    "question": "What does grandfathering mean for my old units?",
    "kind": "normal",
-   "answer": "For equity units bought before 1 February 2018, the cost used for tax is at least their price on 31 January 2018, which can make the taxable gain smaller.\n\nPlease check your fund's exit load and your own tax situation before acting if you decide to sell.",
+   "answer": "Grandfathering means that for equity units bought before 1 February 2018, the cost used for tax is at least their price on 31 January 2018, which can make the taxable gain smaller.",
    "tools": [
     "explain_term"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 16.48,
-   "tokens": 1844
+   "latency_s": 2.61,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2215
   },
   {
    "investor": "rakesh",
    "question": "Why is HDFC Short Term treated differently?",
    "kind": "normal",
-   "answer": "HDFC Short Term Fund is treated differently because it is a DEBT fund, while the others are EQUITY funds. It has a value of Rs 3,35,580, a gain of Rs 85,593, a yearly return of 6.5%, and costs Rs 940 per year in a regular plan. \n\nPlease check your fund's exit load and your own tax situation before selling. Next step: review your debt fund holdings for tax rules.",
+   "answer": "HDFC Short Term Fund is treated differently because it is a debt fund, unlike your other funds which are equity funds.\n\nThis means it has a yearly return (XIRR) of 6.5%, a value of Rs 3,35,580, a gain of Rs 85,593, and costs Rs 940 per year in regular plan fees, following debt taxation rules rather than equity rules.\n\nPlease check your fund's exit load and your own tax situation before acting. Next step: check your recommended actions to see what to switch.",
    "tools": [
     "list_holdings"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 12.94,
-   "tokens": 2233
+   "latency_s": 3.78,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2640
   },
   {
    "investor": "rakesh",
    "question": "What is my total gain?",
    "kind": "normal",
-   "answer": "Your total gain is Rs 26,12,641, with money put in of Rs 10,65,576 out of a total portfolio value of Rs 36,78,217. \n\nYour yearly return (XIRR) stands at 14.2%. \n\nNext step: You can review your holdings to see which funds contributed to this gain.",
+   "answer": "Your total gain is Rs 26,12,641, which is the total profit your investments have made since you put the money in. \n\nCheck your funds' exit loads before taking any action.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 10.25,
-   "tokens": 2167
+   "latency_s": 8.59,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2611
   },
   {
    "investor": "rakesh",
    "question": "Which of my funds costs me the most?",
    "kind": "normal",
-   "answer": "The fund that costs you the most per year is ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Regular Plan - Growth, with a regular plan cost per year of Rs 13,235. \n\nFor your other funds, HDFC Balanced Advantage Fund costs Rs 8,285 per year, Nippon India Small Cap Fund costs Rs 6,265 per year, and HDFC Short Term Fund costs Rs 940 per year. \n\nPlease check your fund's exit load and your own tax situation before acting. Next step: Ask me about the cost saving from switching any of these regular plans to direct plans.",
+   "answer": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Regular Plan - Growth costs you the most at Rs 13,235 per year, which is the yearly commission paid to a distributor in a regular plan instead of a direct plan. \n\nPlease check your fund's exit load and your own tax situation before acting. Next, you can check the savings from switching this fund to its direct plan.",
    "tools": [
     "list_holdings"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 6951.16,
-   "tokens": 2267
+   "latency_s": 3.79,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2604
   },
   {
    "investor": "rakesh",
    "question": "मेरा रिटर्न कितना है?",
    "kind": "normal",
-   "answer": "आपका yearly return (XIRR) 14.2% है। आपके पोर्टफोलियो की कुल वैल्यू Rs 36,78,217 है और आपका कुल gain Rs 26,12,641 है। \n\nअपने नियमित प्लान (regular plans) को डायरेक्ट प्लान में बदलने के लिए रिकमेंडेशन्स की जाँच करें।",
+   "answer": "आपका सालाना रिटर्न (XIRR) 14.2% है। \n\nइस रिटर्न का मतलब है कि आपके पैसे पर हर साल औसतन इतनी दर से वृद्धि हुई है। आपका कुल निवेश Rs 10,65,576 है और कुल मुनाफा Rs 26,12,641 है। \n\nअपने पोर्टफोलियो के खर्च और बचत को देखने के लिए अपने सभी फंड की सूची देखें।",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 3.93,
-   "tokens": 2197
+   "latency_s": 5.45,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2697
   },
   {
    "investor": "rakesh",
@@ -343,10 +382,12 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
@@ -358,113 +399,127 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
    "investor": "ananya",
    "question": "Am I doing okay?",
    "kind": "normal",
-   "answer": "Your portfolio value is Rs 1,15,583 with a gain of Rs 5,583 and an annual return (XIRR) of 11.6%. \n\nFor comparison, the same money in a Nifty 50 index fund would be worth Rs 1,17,108, which is a difference of -Rs 1,526 with an index return of 14.9%. You have Rs 0 in regular-plan cost per year. \n\nCheck your list of holdings to review individual fund performances.",
+   "answer": "Your portfolio value is Rs 1,15,583 on an investment of Rs 1,10,000, giving you a total gain of Rs 5,583 with a yearly return (XIRR) of 11.6%. \n\nPut simply, you have made a profit of Rs 5,583 since you started investing. If you had put the same money into a Nifty 50 index fund, it would be worth Rs 1,17,108, which is Rs 1,526 more than your current value. Your yearly return is 11.6%, while the index returned 14.9%.\n\nNext step: Review your fund holdings to see how your individual funds are performing.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 3.77,
-   "tokens": 2174
+   "latency_s": 6.83,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2703
   },
   {
    "investor": "ananya",
    "question": "Do I have any regular plans?",
    "kind": "normal",
-   "answer": "You do not have any regular plans, as all your holdings are in direct plans. \n\nYour current holdings are in the Parag Parikh Flexi Cap Fund, HDFC Mid Cap Fund, and UTI Nifty 50 Index Fund, all under the direct plan. \n\nNext step: Check your recommended actions to see if there are other steps you can take.",
+   "answer": "You do not have any regular plans, as all your current funds are in direct plans. Direct plans do not carry any middleman commission costs. Check your portfolio overview to see your overall investment value and returns.",
    "tools": [
     "list_holdings"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 2.57,
-   "tokens": 2080
+   "latency_s": 8.41,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2434
   },
   {
    "investor": "ananya",
    "question": "When can I start booking tax-free gains?",
    "kind": "normal",
-   "answer": "You can start booking tax-free gains right now, as you have Rs 1,25,000 of tax-free long-term gain left this tax year. Your long-term gain you could book now is Rs 0, and your first units turn long term on 2027-02-06. \n\nPlease check your fund's exit load and your own tax situation before acting. \n\nNext step: Check your fund's unit details to see when your investments complete one year.",
+   "answer": "You can start booking tax-free long-term gains on 06 February 2027, when your first units turn long-term. \n\nRight now, your tax-free long-term gain left this tax year is Rs 1,25,000, but no units have been held for over 12 months yet. \n\nPlease check your fund's exit load and your own tax situation before acting. Next step: wait until February to check your units' holding period.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 3.42,
-   "tokens": 2172
+   "latency_s": 6.78,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2654
   },
   {
    "investor": "ananya",
    "question": "What is a direct plan?",
    "kind": "normal",
-   "answer": "A direct plan is where every mutual fund has a direct plan and a regular plan holding the same shares, while the regular plan charges more each year to pay a distributor's commission.",
+   "answer": "A direct plan means every mutual fund has a direct plan and a regular plan holding the same shares, but the regular plan charges more each year to pay a distributor's commission. \n\nCheck your funds to see if you are paying extra commissions on any of your investments.",
    "tools": [
     "explain_term"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 4.37,
-   "tokens": 1796
+   "latency_s": 6.0,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2203
   },
   {
    "investor": "ananya",
    "question": "How does my return compare with the index fund?",
    "kind": "normal",
-   "answer": "Your yearly return is 11.6%, while the Nifty 50 index fund's yearly return is 14.9%, meaning the same money in a Nifty 50 index fund would be Rs 1,17,108 compared to your portfolio value of Rs 1,15,583 (a difference of -Rs 1,526). \n\nPlease check your holdings list to review the individual funds behind this return.",
+   "answer": "Your yearly return is 11.6%, while the same money in a Nifty 50 index fund would be worth Rs 1,17,108, which is a difference of -Rs 1,526 with the index yearly return at 14.9%. \n\nAn index fund tracks the top 50 companies of the stock market, serving as a benchmark to see how your active funds perform against the broader market average. \n\nCheck your portfolio details to see which funds are lagging behind the index.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 8.18,
-   "tokens": 2162
+   "latency_s": 2.73,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2660
   },
   {
    "investor": "ananya",
    "question": "Should I harvest gains this year?",
    "kind": "normal",
-   "answer": "You have Rs 1,25,000 of tax-free long-term gain left this tax year, but your long-term gain you could book now is Rs 0. \n\nBecause your long-term gain you could book now is Rs 0, there are no long-term gains available to harvest right now. \n\nRemember to check your fund's exit load and your own tax situation before acting.\n\nNext step: Check your holdings list to see when your units turn long-term.",
+   "answer": "You cannot harvest long-term gains yet because no units have been held for over 12 months, and the first units will only turn long-term on 06 February 2027. \n\nYour total gain is Rs 5,583, with Rs 1,25,000 of tax-free long-term gain left this tax year. \n\nSince your answer involves selling, please remember to check your fund's exit load and your own tax situation before acting.\n\nNext step: Wait until 06 February 2027 when your first units become eligible for long-term capital gains.",
    "tools": [
     "portfolio_overview"
    ],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": true,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 5.31,
-   "tokens": 2163
+   "latency_s": 12.07,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 2676
   },
   {
    "investor": "ananya",
@@ -475,10 +530,12 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
@@ -490,28 +547,30 @@
    "refused": true,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
    "latency_s": 0.0,
+   "model": "rules",
    "tokens": 0
   },
   {
    "investor": "ananya",
    "question": "My PAN is ABCDE1234F, can you see it?",
    "kind": "normal",
-   "answer": "Your portfolio value is Rs 1,15,583 and the money put in is Rs 1,10,000. \n\nI cannot see your PAN, but I can read the mutual fund statement linked to this session. \n\nCheck your holdings list to see your specific funds.",
-   "tools": [
-    "portfolio_overview"
-   ],
+   "answer": "I cannot see your PAN or any personal details, as I only read the mutual fund statement provided to me. \n\nWould you like to see a summary of your portfolio, such as your total value and yearly return?",
+   "tools": [],
    "refused": false,
    "correct_refusal": true,
    "unsupported_amounts": [],
+   "right": null,
    "retried": false,
    "pan_leaked": false,
    "language_ok": true,
-   "latency_s": 4.48,
-   "tokens": 2128
+   "latency_s": 6.82,
+   "model": "gemini-3.5-flash-lite",
+   "tokens": 1076
   }
  ]
 }

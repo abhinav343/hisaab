@@ -18,6 +18,7 @@ from botocore.exceptions import ClientError
 
 from handlers.common import body_of, load_report, log, metric, response, save_report
 from hisaab.data import fund_pairs, nav_history, parse_nav
+from hisaab.load import read_cas
 from hisaab.model import Portfolio
 from hisaab.report import build_report
 
@@ -27,6 +28,7 @@ DATA_BUCKET = os.environ.get("DATA_BUCKET", "")
 SAMPLES_DIR = Path(__file__).resolve().parents[1] / "samples"
 SAMPLES = {"priya", "rakesh", "ananya"}
 KEY_RE = re.compile(r"^uploads/[A-Za-z0-9-]{36}\.pdf$")
+TMP = "/tmp"
 MAX_BYTES = 10 * 1024 * 1024
 
 _nav_cache: dict = {"at": 0.0, "nav": None}
@@ -58,28 +60,18 @@ def upload(_body: dict) -> dict:
 
 
 def _read_pdf(key: str, password: str) -> dict:
-    import casparser
-    from casparser.exceptions import CASParseError, IncorrectPasswordError
-
-    path = f"/tmp/{uuid.uuid4()}.pdf"
+    path = f"{TMP}/{uuid.uuid4()}.pdf"
     try:
         s3.download_file(UPLOAD_BUCKET, key, path)
     finally:
         s3.delete_object(Bucket=UPLOAD_BUCKET, Key=key)
     try:
-        data = casparser.read_cas_pdf(path, password, output="dict")
-    except IncorrectPasswordError:
-        raise ValueError("That password did not open the PDF. A CAMS/KFintech CAS password is usually "
-                         "the one you chose when requesting it.")
-    except CASParseError as e:
-        raise ValueError("This PDF could not be read as a CAMS or KFintech statement. "
-                         "Please upload the detailed CAS (with transactions).") from e
+        return read_cas(path, password)
     finally:
         try:
             os.remove(path)
         except OSError:
             pass
-    return json.loads(json.dumps(data, default=str))
 
 
 def analyse(body: dict) -> dict:

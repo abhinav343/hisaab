@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from hisaab.data import fund_pairs, nav_history  # noqa: E402
+from hisaab.load import read_cas  # noqa: E402
 from hisaab.model import Portfolio  # noqa: E402
 from hisaab.report import build_report  # noqa: E402
 
@@ -91,15 +92,10 @@ class Handler(SimpleHTTPRequestHandler):
                 path = UPLOADS / Path(str(body.get("key", ""))).name
                 if not path.exists():
                     return self._json(400, {"error": "Upload the PDF first."})
-                import casparser
-                from casparser.exceptions import IncorrectPasswordError
                 try:
-                    data = casparser.read_cas_pdf(str(path), str(body.get("password", "")), output="dict")
-                except IncorrectPasswordError:
-                    return self._json(422, {"error": "That password did not open the PDF."})
+                    data = read_cas(str(path), str(body.get("password", "")))
                 finally:
                     path.unlink(missing_ok=True)
-                data = json.loads(json.dumps(data, default=str))
             report = build_report(Portfolio.from_casparser(data), fund_pairs(), nav_history())
         except ValueError as e:
             return self._json(422, {"error": str(e)})

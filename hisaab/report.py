@@ -5,7 +5,7 @@ from datetime import date
 
 from .benchmark import cash_flow, nifty_counterfactual
 from .costs import ASSUMED_RETURN, MEDIAN_GAP_PP, regular_leak
-from .lots import fifo_lots
+from .lots import GRANDFATHER_BEFORE, fifo_lots
 from .model import Portfolio
 from .plan import actions, active_sip
 from .tax import EXEMPTION, LTCG_RATE, STCG_RATE, harvest
@@ -37,12 +37,29 @@ def _holding_rows(p: Portfolio, view, pairs: dict) -> list[dict]:
             "cost": _r(invested), "gain": _r(h.value - invested), "xirr": _r(xirr(flows), 4),
             "lt_units": _r(ft.lt_units, 3), "lt_gain": _r(ft.lt_gain), "st_units": _r(ft.st_units, 3),
             "st_gain": _r(ft.st_gain), "locked_units": _r(ft.locked_units, 3), "locked_gain": _r(ft.locked_gain),
+            "debt_lt_gain": _r(ft.debt_lt_gain), "debt_slab_gain": _r(ft.debt_slab_gain),
             "sip_monthly": _r(active_sip(h, p.as_of)),
             "gap_pp": _r(gap_for(h, pairs), 3) if h.plan == "regular" else None,
             "st_turns_lt_on": ft.st_turns_lt_on.isoformat() if ft.st_turns_lt_on else None,
             "since": min(t.date for t in h.txns).isoformat() if h.txns else None,
         })
     return rows
+
+
+def _calendar_year(p: Portfolio) -> dict:
+    """What happened in the statement's calendar year: money in, money out and months with a SIP."""
+    put_in = taken_out = 0.0
+    months = set()
+    for h in p.all_schemes():
+        for t in h.txns:
+            if t.date.year != p.as_of.year:
+                continue
+            cf = cash_flow(t)
+            put_in += max(0.0, -cf)
+            taken_out += max(0.0, cf)
+            if t.kind == "PURCHASE_SIP":
+                months.add(t.date.month)
+    return {"year": p.as_of.year, "put_in": _r(put_in), "taken_out": _r(taken_out), "sip_months": sorted(months)}
 
 
 def _overall(p: Portfolio) -> dict:
@@ -62,9 +79,24 @@ def _overall(p: Portfolio) -> dict:
         "funds": len(p.holdings), "regular_funds": sum(1 for h in p.holdings if h.plan == "regular"),
         "equity_share": _r(sum(h.value for h in p.holdings if h.fund_type == "EQUITY") / (p.value or 1), 4),
         "first_investment": min((d for d, _ in flows), default=p.as_of).isoformat(),
+        "calendar_year": _calendar_year(p),
         "sip_months_this_year": len({(t.date.year, t.date.month) for h in p.all_schemes() for t in h.txns
                                      if t.kind == "PURCHASE_SIP" and (p.as_of - t.date).days <= 365}),
     }
+
+
+def _grandfather_notes(p: Portfolio) -> list[str]:
+    old = [h for h in p.holdings if h.fund_type == "EQUITY"
+           and any(l.date < GRANDFATHER_BEFORE for l in fifo_lots(h.txns)[0])]
+    notes = []
+    if any(h.nav_2018 for h in old):
+        notes.append("Units bought before 1 February 2018 are taxed on the gain since their 31 January 2018 price, "
+                     "so their taxable gain is smaller than the gain you see.")
+    missing = [h.name for h in old if not h.nav_2018]
+    if missing:
+        notes.append("No 31 January 2018 price was found for " + ", ".join(missing) +
+                     ", so the taxable gain on its oldest units may be overstated.")
+    return notes
 
 
 def build_report(p: Portfolio, pairs: dict, nifty_nav: dict[date, float] | None) -> dict:
@@ -101,8 +133,5 @@ def build_report(p: Portfolio, pairs: dict, nifty_nav: dict[date, float] | None)
         },
         "actions": [{k: (_r(v) if isinstance(v, float) else v) for k, v in a.to_dict().items()} for a in acts],
         "holdings": _holding_rows(p, view, pairs),
-        "warnings": p.warnings + (["Some equity units were bought before 1 Feb 2018. Their taxable gain may be "
-                                   "lower than shown because of grandfathering."]
-                                  if any(t.date < date(2018, 2, 1) for h in p.holdings if h.fund_type == "EQUITY"
-                                         for t in h.txns) else []),
+        "warnings": p.warnings + _grandfather_notes(p),
     }

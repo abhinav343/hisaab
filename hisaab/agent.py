@@ -15,18 +15,24 @@ Design rules:
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import time
 from dataclasses import dataclass, field
 
 from . import tools as T
-from .faithful import for_model, inr, script_matches, unsupported_amounts
+from .faithful import amounts_in, for_model, inr, script_matches, unsupported_amounts
 from .safety import TIP_REPLY, is_tip_request, mask_pii
 
+log = logging.getLogger("hisaab")
 PROVIDER = os.environ.get("HISAAB_PROVIDER", "gemini")
 MODEL_ID = os.environ.get("HISAAB_MODEL_ID") or (
     "gemini-3.5-flash-lite" if PROVIDER == "gemini" else "global.amazon.nova-2-lite-v1:0")
+# Used when the first model is overloaded or too slow. The same checks apply to its answers.
+FALLBACK_MODEL_ID = os.environ.get("HISAAB_FALLBACK_MODEL_ID", "gemini-3.1-flash-lite" if PROVIDER == "gemini" else "")
+CALL_TIMEOUT_S = 10      # one model call; Gemini rejects anything shorter
+REWRITE_UNTIL_S = 15     # no rewrite starts after this; API Gateway gives up at 30 seconds
 REGION = os.environ.get("AWS_REGION", "ap-south-1")
 GUARDRAIL_ID = os.environ.get("HISAAB_GUARDRAIL_ID")
 GUARDRAIL_VERSION = os.environ.get("HISAAB_GUARDRAIL_VERSION", "DRAFT")
@@ -49,7 +55,13 @@ Rules you must follow:
 5. Reply in the language AND script the person used: Hindi in Devanagari gets Devanagari, Hinglish in
    Latin letters gets Hinglish, English gets English. Keep answers under 120 words.
    Use short sentences. End with one practical next step when there is one.
-6. Remind the person to check their fund's exit load and their own tax situation before acting
+   Say what a figure means in everyday words. Never copy a tool's field name or mention a tool. In Hindi, translate
+   everything except fund names, "Rs", SIP, XIRR and ELSS.
+6. If asked about moving or selling a fund, always give the tax and the fee saved, for the date asked about.
+7. Booking or harvesting gains: follow can_tax_free_gains_be_booked_now exactly. Tax figures are estimates of
+   what is owed. If asked about tax paid, call portfolio_overview, give the estimated tax owed on the gains
+   booked this year, and add that a fund statement doesn't show whether it has been paid.
+8. Remind the person to check their fund's exit load and their own tax situation before acting
    when your answer involves selling.
 """
 
@@ -83,14 +95,15 @@ def build_tools(report: dict, trace: Trace):
     @tool
     def recommended_actions() -> str:
         """The ranked list of things to do before 31 March: SIPs to redirect to direct plans, regular-plan
-        units to switch inside the tax-free limit, gains to harvest, and switches to do later with dates."""
+        units to switch inside the tax-free limit, gains to harvest, and switches to do later with dates. Give them in this order, each with its own tax."""
         r = T.action_list(report)
         trace.record("recommended_actions", {}, r)
         return json.dumps(for_model(r), ensure_ascii=False)
 
     @tool
     def switch_fund_cost(fund: str) -> str:
-        """Tax today and fees saved if ALL of one regular-plan fund moved to its direct plan now.
+        """Tax today and fees saved if ALL of one regular-plan fund moved to its direct plan now, and how many
+        of its units are still locked (ELSS). Use it for any "can I / why can't I switch" question.
 
         Args:
             fund: part of the fund's name, e.g. "Parag Parikh" or "HDFC Mid Cap".
@@ -143,13 +156,14 @@ def gemini_key() -> str:
 _CACHED_KEY = ""
 
 
-def _model():
+def _model(model_id: str):
     if PROVIDER == "gemini":
         from strands.models.gemini import GeminiModel
-        return GeminiModel(client_args={"api_key": gemini_key()}, model_id=MODEL_ID,
+        return GeminiModel(client_args={"api_key": gemini_key(), "http_options": {"timeout": CALL_TIMEOUT_S * 1000}},
+                           model_id=model_id,
                            params={"temperature": 0.1, "max_output_tokens": 700})
     from strands.models import BedrockModel
-    kwargs = dict(model_id=MODEL_ID, region_name=REGION, temperature=0.1, max_tokens=700)
+    kwargs = dict(model_id=model_id, region_name=REGION, temperature=0.1, max_tokens=700)
     if GUARDRAIL_ID:
         kwargs.update(guardrail_id=GUARDRAIL_ID, guardrail_version=GUARDRAIL_VERSION,
                       guardrail_trace="enabled", guardrail_redact_input=True,
@@ -171,6 +185,23 @@ def history_to_messages(history: list[dict]) -> list[dict]:
 
 
 BLOCKED_REPLY = TIP_REPLY
+WITHHELD_REPLY = {
+    "English": "I could not match every amount in my answer to your report, so I'm not showing it. "
+               "Please ask again about one fund or one number.",
+    "Hinglish (Hindi in Latin letters)": "Mere jawab ki har rakam aapki report se match nahi hui, isliye main use nahi "
+                                         "dikha raha. Kripya ek fund ya ek number ke baare mein phir se poochhiye.",
+    "Hindi written in Devanagari script": "मेरे जवाब की हर रकम आपकी रिपोर्ट से मेल नहीं खाई, इसलिए मैं उसे नहीं दिखा रहा। "
+                                          "कृपया एक फंड या एक संख्या के बारे में फिर से पूछिए।",
+}
+
+
+_TOOL_NAME = re.compile(r"[`'\"]?\b(portfolio_overview|list_holdings|recommended_actions|switch_fund_cost|"
+                        r"redirect_sip_saving|explain_term)\b[`'\"]?")
+
+
+def clean(result) -> str:
+    """The model's answer with personal details masked and tool names written as plain words."""
+    return mask_pii(_TOOL_NAME.sub(lambda m: m.group(1).replace("_", " "), str(result).strip()))
 
 
 _HINGLISH = re.compile(r"\b(hai|hain|kya|kitna|kitne|kitni|mera|meri|mere|mujhe|aap|kaise|kab|kyun|nahi|"
@@ -185,39 +216,67 @@ def reply_language(question: str) -> str:
     return "English"
 
 
+def _first_answer(report: dict, question: str, history: list[dict], lang: str):
+    """Ask the main model; if it is overloaded, slow or unreachable, ask the fallback model instead."""
+    from strands import Agent, ModelRetryStrategy
+    models = [m for m in (MODEL_ID, FALLBACK_MODEL_ID) if m]
+    for i, model_id in enumerate(models):
+        trace = Trace()
+        agent = Agent(model=_model(model_id), tools=build_tools(report, trace),
+                      system_prompt=SYSTEM_PROMPT + f"\nThis question is in {lang}. Reply only in {lang}.\n",
+                      messages=history_to_messages(history), callback_handler=None,
+                      retry_strategy=ModelRetryStrategy(max_attempts=1))
+        try:
+            return agent, trace, agent(f"{question}\n\n(Reply in {lang}.)"), model_id
+        except Exception as e:  # noqa: BLE001 - any model failure moves on to the next model
+            log.warning("model %s failed: %s", model_id, type(e).__name__)
+            if i == len(models) - 1:
+                raise
+
+
 def ask(report: dict, question: str, history: list[dict] | None = None) -> dict:
     question = mask_pii(question[:1000])
     if is_tip_request(question):
         return {"answer": TIP_REPLY, "tools": [], "tool_results": [], "guardrail": True,
                 "latency_s": 0.0, "usage": {}, "model": "rules"}
     history = [{**t, "text": mask_pii(str(t.get("text", "")))} for t in (history or [])]
-    from strands import Agent
-    trace = Trace()
     lang = reply_language(question)
-    agent = Agent(model=_model(), tools=build_tools(report, trace),
-                  system_prompt=SYSTEM_PROMPT + f"\nThis question is in {lang}. Reply only in {lang}.\n",
-                  messages=history_to_messages(history or []), callback_handler=None)
     t0 = time.perf_counter()
-    result = agent(f"{question}\n\n(Reply in {lang}.)")
-    text = mask_pii(str(result).strip())
+    agent, trace, result, model_id = _first_answer(report, question, history, lang)
+
+    def rewrite(request: str) -> str | None:
+        """One more try at the answer, or None when there is no time left or the model fails."""
+        nonlocal result
+        if time.perf_counter() - t0 > REWRITE_UNTIL_S:
+            return None
+        try:
+            result = agent(request)
+        except Exception as e:  # noqa: BLE001 - keep the answer we have; the checks below still decide
+            log.warning("rewrite failed: %s", type(e).__name__)
+            return None
+        return clean(result)
+
+    text = clean(result)
     # Earlier turns in another language can pull the model off the question's script.
     relanguaged = False
     if text and not script_matches(text, lang):
         relanguaged = True
-        result = agent(f"Rewrite your last answer entirely in {lang}. Keep every amount exactly as it is. "
-                       "Use no other script.")
-        text = mask_pii(str(result).strip())
-    tool_texts = [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
+        text = rewrite(f"Rewrite your last answer entirely in {lang}. Keep every amount exactly as it is. "
+                       "Use no other script.") or text
+    # An amount the person typed in the question may be repeated; any other must come from a tool.
+    tool_texts = [question] + [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
     bad = unsupported_amounts(text, tool_texts)
     retried = False
     if bad:
         retried = True
-        result = agent("Some amounts in your answer (" + ", ".join(inr(b) for b in sorted(bad)) +
+        text = rewrite("Some amounts in your answer (" + ", ".join(inr(b) for b in sorted(bad)) +
                        ") do not appear in any tool result. Rewrite the answer using only the exact "
-                       "amounts from the tool results.")
-        text = mask_pii(str(result).strip())
-        tool_texts = [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
+                       "amounts from the tool results.") or text
+        tool_texts = [question] + [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
         bad = unsupported_amounts(text, tool_texts)
+    withheld = bool(bad)
+    if withheld:        # still not traceable after a rewrite: show nothing rather than a wrong amount
+        text = WITHHELD_REPLY[lang]
     latency = time.perf_counter() - t0
     stop = getattr(result, "stop_reason", None)
     guarded = stop == "guardrail_intervened"
@@ -231,6 +290,7 @@ def ask(report: dict, question: str, history: list[dict] | None = None) -> dict:
         pass
     return {"answer": text, "tools": [{"tool": c["tool"], "args": c["args"]} for c in trace.calls],
             "tool_results": [c["result"] for c in trace.calls], "guardrail": guarded,
-            "latency_s": round(latency, 2), "usage": usage, "model": MODEL_ID,
-            "checked": {"unsupported_amounts": sorted(bad), "retried": retried,
+            "latency_s": round(latency, 2), "usage": usage, "model": model_id,
+            "checked": {"amounts": len(amounts_in(text)), "withheld": withheld,
+                        "unsupported_amounts": sorted(bad), "retried": retried,
                         "language_ok": script_matches(text, lang), "relanguaged": relanguaged}}

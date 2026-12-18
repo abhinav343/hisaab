@@ -3,7 +3,27 @@ from __future__ import annotations
 
 from datetime import date
 
+from .data import nav_2018
 from .model import Holding, Portfolio, Txn, is_elss, plan_of, to_date, to_float
+
+
+def read_cas(path: str, password: str) -> dict:
+    """Read a CAS PDF into the plain dictionary the rest of the engine uses.
+
+    Raises ValueError with a message meant for the person who uploaded it.
+    """
+    import casparser
+    from casparser.exceptions import CASParseError, IncorrectPasswordError
+
+    try:
+        data = casparser.read_cas_pdf(path, password)
+    except IncorrectPasswordError:
+        raise ValueError("That password did not open the PDF. A CAMS/KFintech CAS password is usually "
+                         "the one you chose when requesting it.") from None
+    except CASParseError as e:
+        raise ValueError("This PDF could not be read as a CAMS or KFintech statement. "
+                         "Please upload the detailed CAS (with transactions).") from e
+    return data.model_dump(mode="json", by_alias=True)
 
 
 def portfolio_from_casparser(data: dict, as_of: date | None = None) -> Portfolio:
@@ -38,7 +58,8 @@ def portfolio_from_casparser(data: dict, as_of: date | None = None) -> Portfolio
                 name=name, amfi=str(s["amfi"]) if s.get("amfi") else None, isin=s.get("isin"), amc=amc,
                 fund_type=str(s.get("type") or "UNKNOWN").upper(), plan=plan_of(name), is_elss=is_elss(name),
                 units=units, nav=to_float(val["nav"]) or 0.0, value=to_float(val["value"]) or 0.0,
-                nav_date=to_date(val["date"]), txns=txns)
+                nav_date=to_date(val["date"]), txns=txns,
+                nav_2018=nav_2018().get(str(s.get("isin"))) or nav_2018().get(str(s.get("amfi"))))
             if units > 1e-6:
                 holdings.append(h)
             elif txns:

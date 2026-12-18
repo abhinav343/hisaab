@@ -1,4 +1,4 @@
-from hisaab.faithful import amounts_in, for_model, inr, unsupported_amounts
+from hisaab.faithful import amounts_in, for_model, inr, script_matches, unsupported_amounts
 
 
 def test_indian_grouping():
@@ -36,7 +36,6 @@ def test_tax_on_field_is_rupees_but_date_field_is_not():
 
 
 def test_reply_script_must_match_question():
-    from hisaab.faithful import script_matches
     hindi = "Hindi written in Devanagari script"
     assert script_matches("इस वित्त वर्ष में आपका टैक्स-फ्री लॉन्ग-टर्म गेन Rs 1,25,000 बचा है।", hindi)
     assert script_matches("आपका yearly return (XIRR) 14.2% है। कुल वैल्यू Rs 36,78,217 है।", hindi)
@@ -47,3 +46,8 @@ def test_reply_script_must_match_question():
         assert script_matches("Your HDFC Mid Cap Fund costs Rs 8,285 per year.", lang)
         assert not script_matches("आपका gain Rs 1,25,000 है।", lang)
         assert not script_matches("آپکا gain Rs 1,25,000 hai.", lang)
+
+
+def test_word_that_switches_script_halfway_is_rejected():
+    assert not script_matches("आपके पोर्टfolio का मूल्य Rs 36,78,217 है।", "Hindi written in Devanagari script")
+    assert script_matches("आपका XIRR 14.2% है और Rs 1,25,000 बाकी है।", "Hindi written in Devanagari script")

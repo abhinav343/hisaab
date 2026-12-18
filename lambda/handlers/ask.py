@@ -5,7 +5,7 @@ import json
 import os
 
 from handlers.common import body_of, count_ask, load_report, log, metric, response
-from hisaab.agent import ask
+from hisaab.agent import FALLBACK_MODEL_ID, ask
 
 LIMIT = int(os.environ.get("ASKS_PER_REPORT", "25"))
 
@@ -34,8 +34,11 @@ def handler(event, _context):
     checked = out.get("checked") or {}
     if checked.get("unsupported_amounts"):
         metric("UnsupportedAmount", 1)
-    log.info(json.dumps({"event": "ask", "id": rid, "tools": [t["tool"] for t in out["tools"]],
+    if out["model"] == FALLBACK_MODEL_ID:
+        metric("FallbackModelUsed", 1)
+    log.info(json.dumps({"event": "ask", "id": rid, "model": out["model"], "tools": [t["tool"] for t in out["tools"]],
                          "latency_s": out["latency_s"], "guardrail": out["guardrail"], "usage": out["usage"],
                          "checked": checked}))
     return response(200, {"answer": out["answer"], "tools": out["tools"], "guardrail": out["guardrail"],
+                          "checked": {k: checked[k] for k in ("amounts", "withheld") if k in checked},
                           "latency_s": out["latency_s"], "usage": out["usage"]})

@@ -57,6 +57,7 @@ def unsupported_amounts(answer: str, tool_texts: list[str]) -> set[int]:
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
 _LATIN = re.compile(r"[A-Za-z]")
+_MIXED_WORD = re.compile(r"[\u0900-\u0963][A-Za-z]|[A-Za-z][\u0900-\u0963]")   # e.g. "पोर्टfolio"
 
 
 def script_matches(answer: str, language: str) -> bool:
@@ -64,9 +65,9 @@ def script_matches(answer: str, language: str) -> bool:
 
     A Devanagari question needs a mostly Devanagari answer (fund names, "Rs" and terms like XIRR
     stay in Latin letters). English and Hinglish answers must contain no Devanagari. Arabic-script
-    text is never right.
+    text is never right, and neither is a word that switches script halfway.
     """
-    if _ARABIC.search(answer):
+    if _ARABIC.search(answer) or _MIXED_WORD.search(answer):
         return False
     deva = len(_DEVANAGARI.findall(answer))
     if "Devanagari" in language:

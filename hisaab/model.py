@@ -40,6 +40,7 @@ class Holding:
     value: float
     nav_date: date
     txns: list[Txn] = field(default_factory=list)
+    nav_2018: float | None = None   # price on 31 January 2018, for grandfathered units
 
 
 @dataclass

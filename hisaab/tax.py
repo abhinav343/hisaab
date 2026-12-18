@@ -5,21 +5,25 @@ Rules used (equity funds, tax year 2026-27):
     Rs 1,25,000 in a tax year are taxed at 12.5%;
   * short-term equity gains are taxed at 20%;
   * ELSS units cannot be redeemed for three years;
+  * units bought before 1 February 2018 use the 31 January 2018 price as their cost if it is higher;
   * sales are matched first-in, first-out.
-Debt funds are taxed at the investor's slab rate and are left out of harvesting.
+Debt funds have no tax-free limit and are left out of harvesting. Units bought before 1 April 2023 and
+held over 24 months are taxed at 12.5%; all other debt gains are taxed at the investor's slab rate.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
 
-from .dates import long_term_from, unlocked_from
-from .lots import Lot, fifo_lots
+from .dates import add_years, long_term_from, unlocked_from
+from .lots import Lot, fifo_lots, tax_cost
 from .model import Portfolio
 
 EXEMPTION = 125_000.0
 LTCG_RATE = 0.125
 STCG_RATE = 0.20
+DEBT_SLAB_FROM = date(2023, 4, 1)     # debt units bought from this day are always taxed at slab
+DEBT_LONG_TERM_YEARS = 2
 
 
 def tax_year(d: date) -> tuple[date, date]:
@@ -36,9 +40,12 @@ class FundTax:
     st_units: float = 0.0
     st_turns_lt_on: date | None = None
     locked_units: float = 0.0      # ELSS units still in lock-in
+    unlocks_on: date | None = None  # when the first locked ELSS units become free
     st_gain: float = 0.0
     locked_gain: float = 0.0
     unrealised_gain: float = 0.0
+    debt_lt_gain: float = 0.0       # debt funds: gain taxed at a flat 12.5%
+    debt_slab_gain: float = 0.0     # debt funds: gain taxed at the income slab
     nav: float = 0.0
 
 
@@ -67,7 +74,7 @@ def realised_this_year(p: Portfolio) -> tuple[float, float]:
             if not (start <= r.sell_date <= end):
                 continue
             if r.sell_date >= long_term_from(r.buy_date):
-                ltcg += r.gain
+                ltcg += r.units * (r.sale_per_unit - tax_cost(r.buy_date, r.cost_per_unit, r.sale_per_unit, h.nav_2018))
             else:
                 stcg += r.gain
     return ltcg, stcg
@@ -75,9 +82,18 @@ def realised_this_year(p: Portfolio) -> tuple[float, float]:
 
 def fund_tax(h, as_of: date) -> FundTax:
     lots, _ = fifo_lots(h.txns)
+    if h.fund_type == "EQUITY":
+        lots = [Lot(l.date, l.units, tax_cost(l.date, l.cost_per_unit, h.nav, h.nav_2018)) for l in lots]
     ft = FundTax(name=h.name, nav=h.nav)
     ft.unrealised_gain = sum(l.units * (h.nav - l.cost_per_unit) for l in lots)
     if h.fund_type != "EQUITY":
+        for lot in lots:
+            gain = lot.units * (h.nav - lot.cost_per_unit)
+            flat = lot.date < DEBT_SLAB_FROM and as_of > add_years(lot.date, DEBT_LONG_TERM_YEARS)
+            if flat:
+                ft.debt_lt_gain += gain
+            else:
+                ft.debt_slab_gain += gain
         return ft
     prefix_open = True
     for lot in lots:
@@ -87,6 +103,8 @@ def fund_tax(h, as_of: date) -> FundTax:
         if not unlocked:
             ft.locked_units += lot.units
             ft.locked_gain += lot_gain
+            if ft.unlocks_on is None:
+                ft.unlocks_on = unlocked_from(lot.date)
         elif not long_term:
             ft.st_units += lot.units
             ft.st_gain += lot_gain

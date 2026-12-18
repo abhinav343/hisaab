@@ -4,6 +4,7 @@
 .aws-sam/
 build/
 *.pdf
+!web/demo-statement.pdf
 private/
 .env
 samconfig.local.toml
