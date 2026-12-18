@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import tools as T
-from .faithful import for_model, inr, unsupported_amounts
+from .faithful import for_model, inr, script_matches, unsupported_amounts
 from .safety import TIP_REPLY, is_tip_request, mask_pii
 
 PROVIDER = os.environ.get("HISAAB_PROVIDER", "gemini")
@@ -200,6 +200,13 @@ def ask(report: dict, question: str, history: list[dict] | None = None) -> dict:
     t0 = time.perf_counter()
     result = agent(f"{question}\n\n(Reply in {lang}.)")
     text = mask_pii(str(result).strip())
+    # Earlier turns in another language can pull the model off the question's script.
+    relanguaged = False
+    if text and not script_matches(text, lang):
+        relanguaged = True
+        result = agent(f"Rewrite your last answer entirely in {lang}. Keep every amount exactly as it is. "
+                       "Use no other script.")
+        text = mask_pii(str(result).strip())
     tool_texts = [json.dumps(for_model(c["result"]), ensure_ascii=False) for c in trace.calls]
     bad = unsupported_amounts(text, tool_texts)
     retried = False
@@ -225,4 +232,5 @@ def ask(report: dict, question: str, history: list[dict] | None = None) -> dict:
     return {"answer": text, "tools": [{"tool": c["tool"], "args": c["args"]} for c in trace.calls],
             "tool_results": [c["result"] for c in trace.calls], "guardrail": guarded,
             "latency_s": round(latency, 2), "usage": usage, "model": MODEL_ID,
-            "checked": {"unsupported_amounts": sorted(bad), "retried": retried}}
+            "checked": {"unsupported_amounts": sorted(bad), "retried": retried,
+                        "language_ok": script_matches(text, lang), "relanguaged": relanguaged}}

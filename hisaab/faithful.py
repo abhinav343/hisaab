@@ -52,3 +52,24 @@ def unsupported_amounts(answer: str, tool_texts: list[str]) -> set[int]:
     for t in tool_texts:
         known |= amounts_in(t)
     return {a for a in amounts_in(answer) if a and a not in known}
+
+
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+_ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+_LATIN = re.compile(r"[A-Za-z]")
+
+
+def script_matches(answer: str, language: str) -> bool:
+    """Does the answer use the script the question was asked in?
+
+    A Devanagari question needs a mostly Devanagari answer (fund names, "Rs" and terms like XIRR
+    stay in Latin letters). English and Hinglish answers must contain no Devanagari. Arabic-script
+    text is never right.
+    """
+    if _ARABIC.search(answer):
+        return False
+    deva = len(_DEVANAGARI.findall(answer))
+    if "Devanagari" in language:
+        latin = len(_LATIN.findall(answer))
+        return deva >= 0.4 * (deva + latin)
+    return deva == 0

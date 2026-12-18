@@ -33,3 +33,17 @@ def test_wrong_digit_is_caught():
 def test_tax_on_field_is_rupees_but_date_field_is_not():
     out = for_model({"tax_on_gains_booked_so_far_this_year": 4527.0, "first_units_turn_long_term_on": "2027-02-06"})
     assert out["tax_on_gains_booked_so_far_this_year"] == "Rs 4,527"
+
+
+def test_reply_script_must_match_question():
+    from hisaab.faithful import script_matches
+    hindi = "Hindi written in Devanagari script"
+    assert script_matches("इस वित्त वर्ष में आपका टैक्स-फ्री लॉन्ग-टर्म गेन Rs 1,25,000 बचा है।", hindi)
+    assert script_matches("आपका yearly return (XIRR) 14.2% है। कुल वैल्यू Rs 36,78,217 है।", hindi)
+    # Seen live after a Hinglish turn: Latin letters plus a stray Urdu word.
+    assert not script_matches("آپکا tax-free long-term gain left this tax year Rs 1,25,000 hai.", hindi)
+    assert not script_matches("Aapka tax-free gain Rs 1,25,000 bacha hai.", hindi)
+    for lang in ("English", "Hinglish (Hindi in Latin letters)"):
+        assert script_matches("Your HDFC Mid Cap Fund costs Rs 8,285 per year.", lang)
+        assert not script_matches("आपका gain Rs 1,25,000 है।", lang)
+        assert not script_matches("آپکا gain Rs 1,25,000 hai.", lang)
