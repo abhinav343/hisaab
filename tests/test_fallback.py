@@ -56,4 +56,6 @@ def test_answer_with_a_wrong_amount_is_never_shown(fake_strands):
 
 
 def test_tool_names_never_reach_the_reader():
-    assert A.clean("Aap `portfolio_overview` dekh sakte hain. ") == "Aap portfolio overview dekh sakte hain."
+    assert A.clean("Aap `portfolio_overview` dekh sakte hain. ") == "Aap report dekh sakte hain."
+    assert A.clean("Aap list holdings dekhkar pata karein.") == "Aap fund list dekhkar pata karein."
+    assert A.clean("See `list_holdings` next.") == "See fund list next."

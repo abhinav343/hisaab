@@ -195,13 +195,15 @@ WITHHELD_REPLY = {
 }
 
 
-_TOOL_NAME = re.compile(r"[`'\"]?\b(portfolio_overview|list_holdings|recommended_actions|switch_fund_cost|"
-                        r"redirect_sip_saving|explain_term)\b[`'\"]?")
+# What the reader would call each thing. They can't run a tool, so an answer never sends them to one.
+_PLAIN_NAME = {"portfolio_overview": "report", "list_holdings": "fund list", "recommended_actions": "to-do list",
+               "switch_fund_cost": "switch cost", "redirect_sip_saving": "SIP saving", "explain_term": "explanation"}
+_TOOL_NAME = re.compile(r"[`'\"]?\b(" + "|".join(_PLAIN_NAME) + r"|list holdings)\b[`'\"]?")
 
 
 def clean(result) -> str:
     """The model's answer with personal details masked and tool names written as plain words."""
-    return mask_pii(_TOOL_NAME.sub(lambda m: m.group(1).replace("_", " "), str(result).strip()))
+    return mask_pii(_TOOL_NAME.sub(lambda m: _PLAIN_NAME[m.group(1).replace(" ", "_")], str(result).strip()))
 
 
 _HINGLISH = re.compile(r"\b(hai|hain|kya|kitna|kitne|kitni|mera|meri|mere|mujhe|aap|kaise|kab|kyun|nahi|"
